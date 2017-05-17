@@ -1,0 +1,30 @@
+Here are a bunch of links to the work of former students.  This is a good place to see what we have been up to and to learn more about the goals of the project.  Thanks for all the hard work of the many students who have worked on the project.  The list is mostly chronological...
+
+The first version of the HSF...
+[Horizon : A System Modeling and Simulation Framework for Systems Engineering Utility Analysis : A Thesis](http://find.lib.calpoly.edu/books/record?id=b1850865)
+by Cory O'Connor, Cal Poly, 2007
+
+Add some Evolutionary Algorithms...
+[Task Scheduling Through a Hybrid Genetic Algorithm: An Update to the Horizon Simulation Framework : A Thesis]
+(http://find.lib.calpoly.edu/books/record?id=b1934560)
+by Derek Seibel, Cal Poly, 2008
+
+Work on orbital propagators...
+[Orbital Propagators for Horizon Simulation Framework: A Thesis]
+(http://find.lib.calpoly.edu/books/record?id=b1938932)
+by Mitra Farahmand, Cal Poly, 2009
+
+Add a GUI...
+["Picasso" Interface for Horizon Simulation Framework: A Thesis]
+(http://find.lib.calpoly.edu/books/record?id=b2010012)
+by Brian Kirkatrick, Cal Poly, 2010
+
+Model some thermal soaring...
+[Modeling and Simulation of Autonomous Thermal Soaring with Horizon Simulation Framework: A Thesis]
+(http://find.lib.calpoly.edu/books/record?id=b2021056)
+by Morton Li, Cal Poly, 2010
+
+Integrate a scripting language...
+[Dynamic Model Creation and Scripting Support in the Horizon Simulation Framework: A Thesis]
+(http://find.lib.calpoly.edu/books/record?id=b2115920)
+by Brian Butler, Cal Poly, 2012

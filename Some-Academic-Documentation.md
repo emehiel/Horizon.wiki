@@ -25,11 +25,19 @@ Model some thermal soaring...
 by Morton Li, Cal Poly, 2010
 
 Integrate a scripting language...
-[Dynamic Model Creation and Scripting Support in the Horizon Simulation Framework: A Thesis] 
-(http://find.lib.calpoly.edu/books/record?id=b2115920)
+[Dynamic Model Creation and Scripting Support in the Horizon Simulation Framework: A Thesis](http://find.lib.calpoly.edu/books/record?id=b2115920)
 by Brian Butler, Cal Poly, 2012
 
 Wait a few years...
 
 Think about sysML...
 [SysML Based CubeSat Model Design and Integration with the Horizon Simulation Framework](http://find.lib.calpoly.edu/books/record?id=b2789640)
+by Shaun Luther, Cal Poly, 2016
+
+Re-architect the whole thing...
+[An Iteration on the Horizon Simulation Framework to Include .NET and Python Scripting](http://find.lib.calpoly.edu/books/record?id=b2803711)
+by Morgan Yost, Cal Poly, 2016
+
+Add some failure analysis...
+[Schedule Failure Analysis Within the Horizon Simulation Framework](http://find.lib.calpoly.edu/books/record?id=b2789517)
+by Ian Lunsford, Cal Poly, 2016

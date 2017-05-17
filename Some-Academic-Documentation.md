@@ -5,23 +5,19 @@ The first version of the HSF...
 by Cory O'Connor, Cal Poly, 2007
 
 Add some Evolutionary Algorithms...
-[Task Scheduling Through a Hybrid Genetic Algorithm: An Update to the Horizon Simulation Framework : A Thesis]
-(http://find.lib.calpoly.edu/books/record?id=b1934560)
+[Task Scheduling Through a Hybrid Genetic Algorithm: An Update to the Horizon Simulation Framework : A Thesis](http://find.lib.calpoly.edu/books/record?id=b1934560)
 by Derek Seibel, Cal Poly, 2008
 
 Work on orbital propagators...
-[Orbital Propagators for Horizon Simulation Framework: A Thesis]
-(http://find.lib.calpoly.edu/books/record?id=b1938932)
+[Orbital Propagators for Horizon Simulation Framework: A Thesis](http://find.lib.calpoly.edu/books/record?id=b1938932)
 by Mitra Farahmand, Cal Poly, 2009
 
 Add a GUI...
-["Picasso" Interface for Horizon Simulation Framework: A Thesis]
-(http://find.lib.calpoly.edu/books/record?id=b2010012)
+["Picasso" Interface for Horizon Simulation Framework: A Thesis](http://find.lib.calpoly.edu/books/record?id=b2010012)
 by Brian Kirkatrick, Cal Poly, 2010
 
 Model some thermal soaring...
-[Modeling and Simulation of Autonomous Thermal Soaring with Horizon Simulation Framework: A Thesis]
-(http://find.lib.calpoly.edu/books/record?id=b2021056)
+[Modeling and Simulation of Autonomous Thermal Soaring with Horizon Simulation Framework: A Thesis](http://find.lib.calpoly.edu/books/record?id=b2021056)
 by Morton Li, Cal Poly, 2010
 
 Integrate a scripting language...

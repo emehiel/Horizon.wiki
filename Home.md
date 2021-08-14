@@ -2,7 +2,7 @@
 
 # Welcome to the Horizon wiki!
 ## Super Quick Start Guide
-The Horizon Simulation Framework is a set of Modeling Tools combined with a time driven simulation algorithm. To run a simulation, you need three xml input files: 
+The Horizon Simulation Framework is a modeling and simulation tool which takes models, targets, and constraints and outputs possible solutions to achieve those targets within the constraints. To run a simulation, you need three xml input files: 
 
 1. Simulation (and scheduler) parameters (JD0, startTime, endTime, simStepSize, numSchedulesToCrop, maxNumSchedules [before scheduler crops])
 2. Target deck, where each target contains (targetName, targetType, taskType, value [cost fnc], maxTimes [it can be targerted], dynamicState)

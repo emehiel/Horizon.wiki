@@ -1,0 +1,1 @@
+[Click Here to download the Horizon User Guide](https://github.com/emehiel/Horizon/blob/master/HorizonUGv3_0.docx)

@@ -37,3 +37,5 @@ by Morgan Yost, Cal Poly, 2016
 Add some failure analysis...
 [Schedule Failure Analysis Within the Horizon Simulation Framework](http://find.lib.calpoly.edu/books/record?id=b2789517)
 by Ian Lunsford, Cal Poly, 2016
+
+# Examples of Lit Reviews and Proposal Presentations

@@ -62,7 +62,7 @@ The HSF Target Deck has the following tags and attributes:
 	    </TARGET>
     </TARGETDECK>
 
-In this case, there is only one target in the target deck, but we could simply add more targets to the target deck if we wanted.  A `Target` requires the `TargetName`, `TargetType`, `Value` attributes, and the <DynamicState> tag.  The `TargetName` is for convivence, the 'TargetType` is defined be the user and can be used by the subsystem models (more in next section), and `Value` is used by the Schedule Evaluator as part of the breadth first schedule building process.  The <Dynamic State> tag tells HSF about how the target can (or cannot) move around.  In this case, the `DynamicStateType' is set to `STATIC_LLA` meaning the target does not move (static) and is defined using components of Latitude, Longitude, and Altitude.  There are several other ways to define the <DynamicState> tag.
+In this case, there is only one target in the target deck, but we could simply add more targets to the target deck if we wanted.  A `Target` requires the `TargetName`, `TargetType`, `Value` attributes, and the <DynamicState> tag.  The `TargetName` is for convivence, the 'TargetType` is defined be the user and can be used by the subsystem models (more in next section), and `Value` is used by the Schedule Evaluator as part of the breadth first schedule building process.  The <Dynamic State> tag tells HSF about how the target can (or cannot) move around.  In this case, the `DynamicStateType' is set to `STATIC_LLA` meaning the target does not move (static) and is defined using components of Latitude, Longitude, and Altitude.  The initial conditions for the target are defined by the <ICs> tag.  Since the target is static, it will start and stay at the initial conditions for all time.  There are several other ways to define the <DynamicState> tag.
 
 The <TARGET> tag attributes of `TaskType` and `MaxTimes` are consumed by the `Task` class.  The `TaskType` is similar to `TargetType` and can be used by the subsystem models to determine what the subsystem should do.  The `MaxTimes` attribute is there incase a task can only be performed a maximum number of times.  This is an older attribute of HSF and may become depreciated in future releases.
 
@@ -85,22 +85,119 @@ Create a Target Deck in the same folder as the Scenario file named _myFirstHSFDa
 
 Finally, we need to create a model file that is used to determine if a subsystem can perform a task.  In this tutorial, the system is a simple spacecraft is orbit taking pictures of the targets, but in general, the model you create can be far more complicated and is highly customizable by using python scripts.  We will start simple and add more capability in additional tutorials.
 
-HSF system files contain the following XML tags and attributes:
+HSF system files contain the following minimum XML tags and attributes:
 
     <MODEL>
       <ASSET assetName="Asset1">
         <DynamicState
 			DynamicStateType="PREDETERMINED_ECI"
 			ICs="[7378.137; 0.0; 0.0; 0.0; 6.02088; 4.215866]">
-          <EOMS
-				EOMSType="orbital_EOMS">
+          <EOMS EOMSType="orbital_EOMS">
           </EOMS>
         </DynamicState>
         <SUBSYSTEM
-			Type="Access"
-			subsystemName = "Access">
+	    subsystemName = "camera"
+	    Type="scripted"
+            src="camera.py"
+	    className="camera">
+            <IC type="Matrix" key="ECI_Pointing_Vector(XYZ)" value="[0.0; 0.0; 0.0]"></IC>
         </SUBSYSTEM>
       </ASSET>
     </MODEL>
 
-Create a HSF system model named
+The first tag, <MODEL> lets HSF know we are defining a model.  The second tag, <ASSET> lets HSF know we are building a new `Asset`.  In it's basic form, and `Asset` is a collection of <SUBSYTEM> tags with a <DyanmicState> tag.  Another way to say it, is that an `Asset` is the spacecraft with a location defined over time.
+
+The <DynamicState> tag is used again in the `Asset' tag to let HSF know how the `Asset` moves around.  In this case, the asset is of `DynamicStateType="PREDETERMINED_ECI"`.  This means the position and velocity of the asset are in units of (km) and (km/s) relative to the Earth Centered Inertial (ECI) reference frame.  This is a common set of units and reference frame used for spacecraft in orbit.  We also need to supply the initial conditions of the spacecraft in the appropriate units.  It is important to notice here that order is not important, but you will need to be consistent throughout the simulation and in all your python code.  In this case, the ICs are given as the x-, y-, and z-components of position and velocity, respectfully.  
+
+When an asset (or any other object that has a DynamicStateType that is not static) you need to supply an Equations of Motion or EOM tag.  The <EOM> tag then needs to tell HSF where the Equations of Motion are defined.  In this case, we are going to use the Orbital_EOMS defined within the HSF framework (a simple restricted 2-body gravity model). In future tutorials, we will modify this to include the J2 perturbations in python code.  Regardless, the EOMs are integrated in time for HSF to know the position and velocity (the dynamic state) of the `Asset` using a adaptive 4th order Runge-Kutta solver.
+
+Finally, each `Asset` can have one or more <SUBSYSTEM> tags.  These tags are highly customizable and can point to various places within the HSF framework or to external python code.  The subsystem is named with the subsystemName attribute for convivence.  In this case, the attribute Type is set to _scripted_ meaning the state of the subsystem is determined by a python script.  Hence we need the python script location (the src attribute) and the name of the python class.  In most cases, this will be the same as the subsystemName, but they can be different if needed.
+
+Within a <SUBSYSTEM> we can define the initial conditions of any state we want to update and track with the system model using the <IC> tag.  Here we are going to track the pointing vector from the spacecraft to the target at the start of the task.  We need to supply the type of state variable we are defining (here the pointing vector is of type `Matrix`) and name and initial value of the state as a Key-Value pair.  Here we use "ECI_Pointing_Vector(XYZ)" as the name, and [0, 0, 0] as the initial value.  The name of the state variable only needs to be a valid string.
+
+Create a HSF system model in the same folder as the HSF executable named _myFirstHSFSystem.xml_.  You are almost ready to run your first simulation!
+
+## Define the Subsystem Model
+
+The last task to complete before you can run HSF is to write the python script that tells HSF how the Camera subsystem works.  This is one of the powerful attributes of HSF.  The HSF scheduling framework knows nothing about the inner details of the system you are modeling.  The scheduling framework only needs to know if a proposed task (target at time combination) can be performed by the system model you define.  As such, your job in defining the camera subsystem is to tell the HSF scheduler true or false based on the task and the current state of the spacecraft.  Simple, huh?
+
+The HSF repo contains a subsystem python template with all the functions that need to be overridden.  In most cases, we can return the baseclass method (from the C# code) but in this case, are going to add a small amount of functionality to the python `CanPerform` method.  This is the method that is called by the HSF schduler to ask if the system can perform the task.  Get it, `CanPerform`.  Cute huh?
+
+The python subsystem template looks like the following:
+
+    import sys
+    import clr
+    import System.Collections.Generic
+    import System
+    clr.AddReference('System.Core')
+    clr.AddReference('IronPython')
+    clr.AddReference('System.Xml')
+    clr.AddReferenceByName('Utilities')
+    clr.AddReferenceByName('HSFUniverse')
+    clr.AddReferenceByName('UserModel')
+    clr.AddReferenceByName('MissionElements')
+    clr.AddReferenceByName('HSFSystem')
+
+    import System.Xml
+    import HSFSystem
+    import HSFSubsystem
+    import MissionElements
+    import Utilities
+    import HSFUniverse
+    import UserModel
+    from HSFSubsystem import *
+    from HSFSystem import *
+    from System.Xml import XmlNode
+    from Utilities import *
+    from HSFUniverse import *
+    from UserModel import *
+    from MissionElements import *
+    from System import Func, Delegate
+    from System.Collections.Generic import Dictionary
+    from IronPython.Compiler import CallTarget0
+
+    class GenericSubsystem(Subsystem):
+        def __new__(cls, node, asset):
+            pass
+        def GetDependencyDictionary(self):
+            dep = Dictionary[str, Delegate]()
+            return dep
+        def GetDependencyCollector(self):
+            return Func[Event,  Utilities.HSFProfile[System.Double]](self.DependencyCollector)
+        def CanPerform(self, event, universe):
+            return super(subsystem, self).CanPerform(event, universe)
+        def CanExtend(self, event, universe, extendTo):
+            return super(subsystem, self).CanExtend(self, event, universe, extendTo)
+        def DependencyCollector(self, currentEvent):
+            return super(subsystem, self).DependencyCollector(currentEvent)
+
+The first dozen or so lines obviously import various python and HSF libraries.  The important part of the template starts with the class definition for the GenericSubsystem.  The python subsystem is instantiated as a python instance of a C# subsystem base class.  Hence, the default class to `super`.
+
+For this project, we want the camera to record the pointing vector to the target at the start of the task.  To do this, do the following:
+
+1. Change the name of the class to `camera` this name needs to match the name given in the <SUBSYSTEM> tag.
+2. Replace the line `pass` with the following lines of code in the constructor:
+
+        instance = HSFSubsystem.Subsystem.__new__(cls)
+        instance.Asset = asset
+
+        instance.POINTVEC_KEY = Utilities.StateVarKey[Utilities.Matrix[System.Double]](instance.Asset.Name + '.' + 'eci_pointing_vector(xyz)')
+        instance.addKey(instance.POINTVEC_KEY)
+
+        return instance
+
+This code tells HSF that this python code represents an instance of an HSFSubsystem, instantiates that object, assigns the subsystem instance to the calling Asset, and then registers the state variable which represents the pointing vector we want to track.
+
+3. Add the following lines of code to the CanPerform method:
+
+        ts = event.GetTaskStart(self.Asset)
+        
+        position = self.Asset.AssetDynamicState
+        m_SC_pos_at_ts_ECI = position.PositionECI(ts)
+        m_target_pos_at_ts_ECI = event.GetAssetTask(self.Asset).Target.DynamicState.PositionECI(ts)
+        m_pv = m_target_pos_at_ts_ECI - m_SC_pos_at_ts_ECI
+
+        event.State.SetProfile(self.POINTVEC_KEY, HSFProfile[Matrix[System.Double]](ts, m_pv))
+        event.SetTaskStart(self.Asset, ts)
+
+        return True

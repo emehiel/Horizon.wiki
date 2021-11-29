@@ -62,11 +62,45 @@ The HSF Target Deck has the following tags and attributes:
 	    </TARGET>
     </TARGETDECK>
 
-In this case, there is only one target in the target deck, but we could simply add more targets to the target deck if we wanted.  A `Target` requires the `TargetName`, `TargetType', `Value' attributes, and the <DynamicState> tag.  The `TargetName` is for convivence, the 'TargetType' is defined be the user and can be used by the subsystem models (more in next section), and `Value` is used by the Schedule Evaluator as part of the breadth first schedule building process.  The <Dynamic State> tag tells HSF about how the target can (or cannot) move around.  In this case, the `DynamicStateType' is set to `STATIC_LLA` meaning the target does not move (static) and is defined using components of Latitude, Longitude, and Altitude.  There are several other ways to define the <DynamicState> tag.
+In this case, there is only one target in the target deck, but we could simply add more targets to the target deck if we wanted.  A `Target` requires the `TargetName`, `TargetType`, `Value` attributes, and the <DynamicState> tag.  The `TargetName` is for convivence, the 'TargetType` is defined be the user and can be used by the subsystem models (more in next section), and `Value` is used by the Schedule Evaluator as part of the breadth first schedule building process.  The <Dynamic State> tag tells HSF about how the target can (or cannot) move around.  In this case, the `DynamicStateType' is set to `STATIC_LLA` meaning the target does not move (static) and is defined using components of Latitude, Longitude, and Altitude.  There are several other ways to define the <DynamicState> tag.
 
 The <TARGET> tag attributes of `TaskType` and `MaxTimes` are consumed by the `Task` class.  The `TaskType` is similar to `TargetType` and can be used by the subsystem models to determine what the subsystem should do.  The `MaxTimes` attribute is there incase a task can only be performed a maximum number of times.  This is an older attribute of HSF and may become depreciated in future releases.
 
+Create a Target Deck in the same folder as the Scenario file named _myFirstHSFDargetDeck.xml_.  Put 10 targets in the target deck with the following attributes:
+
+| TargetName | TargetType | Value | TaskType | MaxTimes | DynamicStateType | ICs |
+| --- | --- | --- | --- | --- | --- | --- |
+| Image1 | LocationTarget | 3 | IMAGING | 10 | STATIC_LLA | [39.2945; -71.1559; 0] |
+| Image2 | LocationTarget | 2 | IMAGING | 10 | STATIC_LLA | [39.2945; -71.1559; 0] |
+| Image3 | LocationTarget | 1 | IMAGING | 10 | STATIC_LLA | [39.2945; -71.1559; 0] |
+| Image4 | LocationTarget | 13 | IMAGING | 10 | STATIC_LLA | [39.2945; -71.1559; 0] |
+| Image5 | LocationTarget | 10 | IMAGING | 10 | STATIC_LLA | [39.2945; -71.1559; 0] |
+| Image6 | LocationTarget | 7 | IMAGING | 10 | STATIC_LLA | [39.2945; -71.1559; 0] |
+| Image7 | LocationTarget | 8 | IMAGING | 10 | STATIC_LLA | [39.2945; -71.1559; 0] |
+| Image8 | LocationTarget | 5 | IMAGING | 10 | STATIC_LLA | [39.2945; -71.1559; 0] |
+| Image9 | LocationTarget | 9 | IMAGING | 10 | STATIC_LLA | [39.2945; -71.1559; 0] |
+| Image10 | LocationTarget | 14 | IMAGING | 10 | STATIC_LLA | [39.2945; -71.1559; 0] |
 
 ## Setting up the System Model
 
-Again, the 
+Finally, we need to create a model file that is used to determine if a subsystem can perform a task.  In this tutorial, the system is a simple spacecraft is orbit taking pictures of the targets, but in general, the model you create can be far more complicated and is highly customizable by using python scripts.  We will start simple and add more capability in additional tutorials.
+
+HSF system files contain the following XML tags and attributes:
+
+    <MODEL>
+      <ASSET assetName="Asset1">
+        <DynamicState
+			DynamicStateType="PREDETERMINED_ECI"
+			ICs="[7378.137; 0.0; 0.0; 0.0; 6.02088; 4.215866]">
+          <EOMS
+				EOMSType="orbital_EOMS">
+          </EOMS>
+        </DynamicState>
+        <SUBSYSTEM
+			Type="Access"
+			subsystemName = "Access">
+        </SUBSYSTEM>
+      </ASSET>
+    </MODEL>
+
+Create a HSF system model named

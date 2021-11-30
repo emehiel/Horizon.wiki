@@ -70,16 +70,16 @@ Create a Target Deck in the same folder as the Scenario file named _myFirstHSFTa
 
 | TargetName | TargetType | Value | TaskType | MaxTimes | DynamicStateType | ICs |
 | --- | --- | --- | --- | --- | --- | --- |
-| Image1 | LocationTarget | 3 | IMAGING | 10 | STATIC_LLA | [39.2945; -71.1559; 0] |
-| Image2 | LocationTarget | 2 | IMAGING | 10 | STATIC_LLA | [39.2945; -71.1559; 0] |
-| Image3 | LocationTarget | 1 | IMAGING | 10 | STATIC_LLA | [39.2945; -71.1559; 0] |
-| Image4 | LocationTarget | 13 | IMAGING | 10 | STATIC_LLA | [39.2945; -71.1559; 0] |
-| Image5 | LocationTarget | 10 | IMAGING | 10 | STATIC_LLA | [39.2945; -71.1559; 0] |
-| Image6 | LocationTarget | 7 | IMAGING | 10 | STATIC_LLA | [39.2945; -71.1559; 0] |
-| Image7 | LocationTarget | 8 | IMAGING | 10 | STATIC_LLA | [39.2945; -71.1559; 0] |
-| Image8 | LocationTarget | 5 | IMAGING | 10 | STATIC_LLA | [39.2945; -71.1559; 0] |
-| Image9 | LocationTarget | 9 | IMAGING | 10 | STATIC_LLA | [39.2945; -71.1559; 0] |
-| Image10 | LocationTarget | 14 | IMAGING | 10 | STATIC_LLA | [39.2945; -71.1559; 0] |
+| Image1 | LocationTarget | 3 | IMAGING | 10 | STATIC_LLA | [1; -71.1559; 0] |
+| Image2 | LocationTarget | 2 | IMAGING | 10 | STATIC_LLA | [2; -71.1559; 0] |
+| Image3 | LocationTarget | 1 | IMAGING | 10 | STATIC_LLA | [3; -71.1559; 0] |
+| Image4 | LocationTarget | 13 | IMAGING | 10 | STATIC_LLA | [4; -71.1559; 0] |
+| Image5 | LocationTarget | 10 | IMAGING | 10 | STATIC_LLA | [5; -71.1559; 0] |
+| Image6 | LocationTarget | 7 | IMAGING | 10 | STATIC_LLA | [6; -71.1559; 0] |
+| Image7 | LocationTarget | 8 | IMAGING | 10 | STATIC_LLA | [7; -71.1559; 0] |
+| Image8 | LocationTarget | 5 | IMAGING | 10 | STATIC_LLA | [7; -71.1559; 0] |
+| Image9 | LocationTarget | 9 | IMAGING | 10 | STATIC_LLA | [9; -71.1559; 0] |
+| Image10 | LocationTarget | 14 | IMAGING | 10 | STATIC_LLA | [10; -71.1559; 0] |
 
 ## Setting up the System Model
 
@@ -156,7 +156,7 @@ The python subsystem template looks like the following:
     from System.Collections.Generic import Dictionary
     from IronPython.Compiler import CallTarget0
 
-    class GenericSubsystem(Subsystem):
+    class GenericSubsystem(HSFSubsystem.Subsystem):
         def __new__(cls, node, asset):
             pass
         def GetDependencyDictionary(self):
@@ -165,18 +165,18 @@ The python subsystem template looks like the following:
         def GetDependencyCollector(self):
             return Func[Event,  Utilities.HSFProfile[System.Double]](self.DependencyCollector)
         def CanPerform(self, event, universe):
-            return super(subsystem, self).CanPerform(event, universe)
+            return super(GenericSubsystem, self).CanPerform(event, universe)
         def CanExtend(self, event, universe, extendTo):
-            return super(subsystem, self).CanExtend(self, event, universe, extendTo)
+            return super(GenericSubsystem, self).CanExtend(event, universe, extendTo)
         def DependencyCollector(self, currentEvent):
-            return super(subsystem, self).DependencyCollector(currentEvent)
+            return super(GenericSubsystem, self).DependencyCollector(currentEvent)
 
 The first dozen or so lines obviously import various python and HSF libraries.  The important part of the template starts with the class definition for the GenericSubsystem.  The python subsystem is instantiated as a python instance of a C# subsystem base class.  Hence, the default class to `super`.
 
 For this project, we want the camera to record the pointing vector to the target at the start of the task.  To do this, do the following:
 
-1. Change the name of the class to `camera` this name needs to match the name given in the <SUBSYSTEM> tag.
-2. Replace the line `pass` with the following lines of code in the constructor:
+1. Change the name of the class to `camera` this name needs to match the name given in the <SUBSYSTEM> tag.  To make this change complete, you also need to change the call to `GenericSubsystem` in the `CanExtend` and `DependencyCollector` methods.
+2. In the constructor, replace the line `pass` with the following lines of code:
 
         instance = HSFSubsystem.Subsystem.__new__(cls)
         instance.Asset = asset
@@ -186,9 +186,9 @@ For this project, we want the camera to record the pointing vector to the target
 
         return instance
 
-This code tells HSF that this python code represents an instance of an HSFSubsystem, instantiates that object, assigns the subsystem instance to the calling Asset, and then registers the state variable which represents the pointing vector we want to track.
+This code tells HSF that this python code represents an instance of an HSFSubsystem, instantiates that object, assigns the subsystem instance to the calling Asset, and then registers the state variable which represents the pointing vector we want to track.  In HSF, state variables are stored as <key, value> pairs.
 
-3. Add the following lines of code to the CanPerform method:
+3. In the `CanPerform` method, replace the call to `super` with the following lines of code:
 
         ts = event.GetTaskStart(self.Asset)
         
@@ -209,4 +209,11 @@ Save the file as _camera.py_ in the same folder as the HSF executable.
 You are now ready to run HSF and gather output data.  To run HSF, do the following:
 
 1. Open a Command Prompt using the cmd command in Windows.
-2. Navigate to the folder
+2. Navigate to the folder where the Horizon.exe file is located along with the input files and python scripts.
+3. In the Command Prompt, type _Horizon -s myFirstHSFScenario.xml -t myFirstHSFTargetDeck.xml -m myFirstHSFSystem.xml_  This command will run Horizon with the scenario (-s), target deck (-t), and model (-m) files we created.
+
+Your schedule information is now available as a text file at C:\HorizonLog and will be named with the format _output-date_.  Your state data is now written out to the file _asset1_eci_pointing_vector_xyz_.csv at C:\HorizonLog\Scratch.
+
+## Next Steps
+
+In the next tutorials, we will add a constraint to the point vector angle, then we will add a data buffer subsystem and create a dependency between the camera and data buffer subsystems.

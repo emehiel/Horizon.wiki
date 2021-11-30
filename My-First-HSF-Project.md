@@ -70,16 +70,16 @@ Create a Target Deck in the same folder as the Scenario file named _myFirstHSFTa
 
 | TargetName | TargetType | Value | TaskType | MaxTimes | DynamicStateType | ICs |
 | --- | --- | --- | --- | --- | --- | --- |
-| Image1 | LocationTarget | 3 | IMAGING | 10 | STATIC_LLA | [1; -71.1559; 0] |
-| Image2 | LocationTarget | 2 | IMAGING | 10 | STATIC_LLA | [2; -71.1559; 0] |
-| Image3 | LocationTarget | 1 | IMAGING | 10 | STATIC_LLA | [3; -71.1559; 0] |
-| Image4 | LocationTarget | 13 | IMAGING | 10 | STATIC_LLA | [4; -71.1559; 0] |
-| Image5 | LocationTarget | 10 | IMAGING | 10 | STATIC_LLA | [5; -71.1559; 0] |
-| Image6 | LocationTarget | 7 | IMAGING | 10 | STATIC_LLA | [6; -71.1559; 0] |
-| Image7 | LocationTarget | 8 | IMAGING | 10 | STATIC_LLA | [7; -71.1559; 0] |
-| Image8 | LocationTarget | 5 | IMAGING | 10 | STATIC_LLA | [7; -71.1559; 0] |
-| Image9 | LocationTarget | 9 | IMAGING | 10 | STATIC_LLA | [9; -71.1559; 0] |
-| Image10 | LocationTarget | 14 | IMAGING | 10 | STATIC_LLA | [10; -71.1559; 0] |
+| Image1 | LocationTarget | 3 | IMAGING | 10 | STATIC_LLA | [1; 2; 0] |
+| Image2 | LocationTarget | 2 | IMAGING | 10 | STATIC_LLA | [2; 4; 0] |
+| Image3 | LocationTarget | 1 | IMAGING | 10 | STATIC_LLA | [3; 6; 0] |
+| Image4 | LocationTarget | 13 | IMAGING | 10 | STATIC_LLA | [4; 8; 0] |
+| Image5 | LocationTarget | 10 | IMAGING | 10 | STATIC_LLA | [5; 10; 0] |
+| Image6 | LocationTarget | 7 | IMAGING | 10 | STATIC_LLA | [6; 12; 0] |
+| Image7 | LocationTarget | 8 | IMAGING | 10 | STATIC_LLA | [7; 14; 0] |
+| Image8 | LocationTarget | 5 | IMAGING | 10 | STATIC_LLA | [8; 16; 0] |
+| Image9 | LocationTarget | 9 | IMAGING | 10 | STATIC_LLA | [9; 18; 0] |
+| Image10 | LocationTarget | 14 | IMAGING | 10 | STATIC_LLA | [10; 20; 0] |
 
 ## Setting up the System Model
 
@@ -212,7 +212,7 @@ You are now ready to run HSF and gather output data.  To run HSF, do the followi
 2. Navigate to the folder where the Horizon.exe file is located along with the input files and python scripts.
 3. In the Command Prompt, type _Horizon -s myFirstHSFScenario.xml -t myFirstHSFTargetDeck.xml -m myFirstHSFSystem.xml_  This command will run Horizon with the scenario (-s), target deck (-t), and model (-m) files we created.
 
-Your schedule information is now available as a text file at C:\HorizonLog and will be named with the format _output-date_.  Your state data is now written out to the file _asset1_eci_pointing_vector_xyz_.csv at C:\HorizonLog\Scratch.
+Your schedule information is now available as a text file at C:\HorizonLog and will be named with the format _output-date_.  Your state data is now written out to the file _asset1_eci_pointing_vector_xyz_.csv_ at C:\HorizonLog\Scratch.
 
 ## Next Steps
 

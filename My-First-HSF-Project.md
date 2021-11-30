@@ -66,7 +66,7 @@ In this case, there is only one target in the target deck, but we could simply a
 
 The <TARGET> tag attributes of `TaskType` and `MaxTimes` are consumed by the `Task` class.  The `TaskType` is similar to `TargetType` and can be used by the subsystem models to determine what the subsystem should do.  The `MaxTimes` attribute is there incase a task can only be performed a maximum number of times.  This is an older attribute of HSF and may become depreciated in future releases.
 
-Create a Target Deck in the same folder as the Scenario file named _myFirstHSFDargetDeck.xml_.  Put 10 targets in the target deck with the following attributes:
+Create a Target Deck in the same folder as the Scenario file named _myFirstHSFTargetDeck.xml_.  Put 10 targets in the target deck with the following attributes:
 
 | TargetName | TargetType | Value | TaskType | MaxTimes | DynamicStateType | ICs |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -201,3 +201,12 @@ This code tells HSF that this python code represents an instance of an HSFSubsys
         event.SetTaskStart(self.Asset, ts)
 
         return True
+
+Save the file as _camera.py_ in the same folder as the HSF executable.
+
+## Run HSF
+
+You are now ready to run HSF and gather output data.  To run HSF, do the following:
+
+1. Open a Command Prompt using the cmd command in Windows.
+2. Navigate to the folder

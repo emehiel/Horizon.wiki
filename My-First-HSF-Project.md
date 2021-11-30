@@ -37,7 +37,7 @@ The final child-tag of the <SCENARIO> tag is the <SCHEDULER_PARAMETERS> tag.  As
 
 The last attribute of the <SCHEDULER_PARAMETERS> tag, `simStepSeconds` sets the fundamental simulation time step.  The HSF scheduler is implemented using a for loop that starts at `simStartSeconds`, ends at `simEndSeconds`, with a step size of `simStepSeconds`.  While this is the fundamental time step driving the simulation, please note that the subsystems you model can determine their own state at any time.
 
-Build an XML file with the above tags named _myFirstHSFScenario.xml_.  Save the file in a folder containing the HSF executable.
+Build an XML file with the above tags named _myFirstHSFScenario.xml_.  Save the file in a folder containing the HSF executable.  If you are working in Visual Studio, the Horizon executable will be in either ..\Horizon\bin\Debug, or ..\Horizon\bin\Release.  Either folder will work.
 
 ## Setting up the Task Deck and set of Tasks
 

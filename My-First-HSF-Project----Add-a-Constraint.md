@@ -25,4 +25,8 @@ This is a complicated way of saying, constraints are limitations to the value of
 
 _The system model is a model of what the system can do (from a physics point of view) and a constraint is a limitation on what the system should do (from a requirements point of view)._
 
-So, let's get down to it and add a constraint to the simple model we developed in the previous tutorial on setting up your first simulation scenario (ADD LINK).  In this case, we are going to constrain the angle from the Nadir vector to the target vector.  This angle is often referred to as the _look angle_.
+So, let's get down to it and add a constraint to the simple model we developed in the previous tutorial on setting up your first simulation scenario (ADD LINK).  In this case, we are going to constrain the angle from the Nadir vector to the target vector.  This angle is often referred to as the _look angle_.  This is a good example because physically, the spacecraft can't see the target if it is over Earth's Horizon (the physical part) but we as the builders of the spacecraft may want to limit the look angle for other design considerations (the requirements part).  First we need to add a state to the model and calculate the look angle.
+
+Then add constraint.
+Then look at data.
+Notice we have a valid schedule (valid in the sense the physics AND requirements are not violated)

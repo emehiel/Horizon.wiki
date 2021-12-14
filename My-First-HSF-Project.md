@@ -180,6 +180,7 @@ For this project, we want the camera to record the pointing vector to the target
 
         instance = HSFSubsystem.Subsystem.__new__(cls)
         instance.Asset = asset
+        instance.Name = instance.Asset.Name + '.' + node.Attributes['subsystemName'].Value.ToString().ToLower()
 
         instance.POINTVEC_KEY = Utilities.StateVarKey[Utilities.Matrix[System.Double]](instance.Asset.Name + '.' + 'eci_pointing_vector(xyz)')
         instance.addKey(instance.POINTVEC_KEY)

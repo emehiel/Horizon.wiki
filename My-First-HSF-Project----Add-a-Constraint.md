@@ -27,7 +27,7 @@ _The system model is a model of what the system can do (from a physics point of 
 
 So, let's get down to it and add a constraint to the simple model we developed in the previous tutorial on setting up your [first simulation scenario](https://github.com/emehiel/Horizon/wiki/My-First-HSF-Project).  In this case, we are going to constrain the angle from the Nadir vector to the target vector.  This angle is often referred to as the _look angle_.  This is a good example because physically, the spacecraft can't see the target if it is over Earth's Horizon (the physical part) but we as the builders of the spacecraft may want to limit the look angle for other design considerations (the requirements part).  First we need to add a state to the model and calculate the look angle.
 
-## Add a Constraint to the system
+## Add a Constraint to the simulation scenario
 
 So, let's get to it, here are the steps:
 
@@ -70,7 +70,7 @@ Be sure to update the `CanExtend()` and `DependencyCollector()` methods as well.
         lookAngle = Math.Acos(Matrix[System.Double].Dot(scPos_norm, pv_norm))
         event.State.SetProfile(self.LOOKANGLE_KEY, HSFProfile[System.Double](ts, lookAngle))
 
-### Add constraint to the system model
+### Add a constraint to the system model
 
 Constraints are child tags of the Asset tag.  Constraints are on the same level as Subsystems since the can be applied to any Subsystem.  Add a <Constraint> as follows, under the `Camera_look` subsystem in the myFirstHSFSystem_look.xml model file.
 

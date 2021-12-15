@@ -33,7 +33,7 @@ So, let's get to it, here are the steps:
 
 ### Add the look angle as a state in the xml model
 
-First we need to add a `Look_Angle(rad)` state to the system model.  Rename the system model file to myFirstHSFSystem_look.xml, and add the <IC> tag for the `Look_Angle(rad)` as shown in the modified code below.
+First we need to add a `Look_Angle(rad)` state to the system model.  Rename the system model file to myFirstHSFSystem_look.xml, and add the `<IC>` tag for the `Look_Angle(rad)` as shown in the modified code below.
 
     <SUBSYSTEM
        subsystemName = "Camera_look"
@@ -88,7 +88,7 @@ The <Constraint> tag requires the following:
 * subsystemName - the name of the subsystem to apply the constraint.  In this example, `Camera_look`
 * type - the type of constraint, this is an enumeration (more later), but in this example, we don't want the look angle to be greater than .5 radians, so we set the type to `FAIL_IF_HIGHER`
 * name - give the constraint a name.  In this example, we use `look_angle_constraint`
-* <STATEVAR> - this is a child tag of the <CONSTRAINT> tag indicating the `type` and `key` of the state variable being constrained.  In this example, we are constraining the state `Look_Angle(rad)` which is of type `Double`.
+* `<STATEVAR>` - this is a child tag of the `<CONSTRAINT>` tag indicating the `type` and `key` of the state variable being constrained.  In this example, we are constraining the state `Look_Angle(rad)` which is of type `Double`.
 
 Now run Horizon from the Command Prompt by typing: Horizon -s myFirstHSFScenario.xml -t myFirstHSFTargetDeck.xml -m myFirstHSFSystem_look.xml This command will run Horizon with the scenario (-s), target deck (-t), and model (-m) files we created.  You should notice a message showing up in the Command Prompt that a constraint has failed.  This means the camera can physically look at a target, but the constraint (or requirement) of a maximum look angle of 0.5 radians is being enforced and those tasks that violate the constraint will not be added to a potential schedule.
 

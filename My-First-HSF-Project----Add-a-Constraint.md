@@ -27,11 +27,13 @@ _The system model is a model of what the system can do (from a physics point of 
 
 So, let's get down to it and add a constraint to the simple model we developed in the previous tutorial on setting up your first simulation scenario (ADD LINK).  In this case, we are going to constrain the angle from the Nadir vector to the target vector.  This angle is often referred to as the _look angle_.  This is a good example because physically, the spacecraft can't see the target if it is over Earth's Horizon (the physical part) but we as the builders of the spacecraft may want to limit the look angle for other design considerations (the requirements part).  First we need to add a state to the model and calculate the look angle.
 
-## Update the camera python code
+## Add a Constraint to the system
 
-First we need to add a `look_angle` state to the `camera.py` code.  Go ahead and rename the code `camera_look.py` just to keep things separate.  In this case, we can calculate the look angle by taking the inverse cosine of the dot product between the spacecraft pointing vector and the negative of the spacecraft position vector (normalized of course).  So here are the steps:
+So, let's get to it, here are the steps:
 
 ### Add the look angle as a state in the xml model
+
+First we need to add a `look_angle` state to the `camera.py` code.  Go ahead and rename the code `camera_look.py` just to keep things separate.  In this case, we can calculate the look angle by taking the inverse cosine of the dot product between the spacecraft pointing vector and the negative of the spacecraft position vector (normalized of course).
 
     <SUBSYSTEM
        subsystemName = "Camera_look"
@@ -66,6 +68,27 @@ Be sure to update the `CanExtend()` and `DependencyCollector()` methods as well.
         lookAngle = Math.Acos(Matrix[System.Double].Dot(scPos_norm, pv_norm))
         event.State.SetProfile(self.LOOKANGLE_KEY, HSFProfile[System.Double](ts, lookAngle))
 
-Then add constraint.
+### Add constraint to the system model
+
+Constraints are child tags of the Asset tag.  Constraints are on the same level as Subsystems since the can be applied to any Subsystem.  Add a <Constraint> as follows, under the `Camera_look` subsystem.
+
+    <CONSTRAINT
+        value="0.5"
+        subsystemName = "Camera_look"
+        type="FAIL_IF_HIGHER"
+        name="look_angle_constraint">
+        <STATEVAR type = "Double" key="Look_Angle(rad)"></STATEVAR>
+    </CONSTRAINT>
+
+The <Constraint> tag requires the following:
+
+* value - the value at which the constraint is surpassed.  In this example, 0.5 radians.
+* subsystemName - the name of the subsystem to apply the constraint.  In this example, `Camera_look`
+* type - the type of constraint, this is an enumeration (more later), but in this example, we don't want the look angle to be greater than .5 radians, so we set the type to `FAIL_IF_HIGHER`
+* name - give the constraint a name.  In this example, we use `look_angle_constraint`
+* <STATEVAR> - this is a child tag of the <CONSTRAINT> tag indicating the `type` and `key` of the state variable being constrained.  In this example, we are constraining the state `Look_Angle(rad)` which is of type `Double`.
+
+Now run Horizon from the command 
+
 Then look at data.
 Notice we have a valid schedule (valid in the sense the physics AND requirements are not violated)

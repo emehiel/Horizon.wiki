@@ -27,7 +27,49 @@ _The system model is a model of what the system can do (from a physics point of 
 
 So, let's get down to it and add a constraint to the simple model we developed in the previous tutorial on setting up your first simulation scenario (ADD LINK).  In this case, we are going to constrain the angle from the Nadir vector to the target vector.  This angle is often referred to as the _look angle_.  This is a good example because physically, the spacecraft can't see the target if it is over Earth's Horizon (the physical part) but we as the builders of the spacecraft may want to limit the look angle for other design considerations (the requirements part).  First we need to add a state to the model and calculate the look angle.
 
-## Update the camera 
+## Update the camera python code
+
+First we need to add a `look_angle` state to the `camera.py` code.  Go ahead and rename the code `camera_look.py` just to keep things separate.  In this case, we can calculate the look angle by taking the inverse cosine of the dot product between the spacecraft pointing vector and the negative of the spacecraft position vector (normalized of course).  So here are the steps:
+
+### Add the look angle as a state in the xml model
+`
+   <SUBSYSTEM
+      subsystemName = "Camera_look"
+      Type="scripted"
+            src="camera_look.py"
+      className="camera_look">
+      <IC type="Matrix" key="ECI_Pointing_Vector(XYZ)" value="[0.0; 0.0; 0.0]"></IC>
+      <IC type="Double" key="Look_Angle(rad)" value="0.0"></IC>
+    </SUBSYSTEM>
+`
+Notice we updated the name of the subsystem, `subsystemName = "Camera_look"`, along with the source file for the python script, and the className.  The most important update is the new `<IC>` tag.  Whenever an initial condition (IC) is added to the model file, a new state is being defined.  The new state is of `type Double` has a key `Look_Angle(rad)` since the look angle is calculated and stored in radians, and an initial value of 0.0.
+
+### Update the camera_look.py script
+
+* Change the name of the python class
+
+Be sure to update the `CanExtend()` and `DependencyCollector()` methods as well.  We will deal with dependencies in the next tutorial.
+
+* Import the Math library (we need the `Acos()` function)
+
+`
+   from System import Func, Delegate, Math
+`
+
+* Register the new state variable `LOOKANGLE_KEY` in the constructor.
+
+`
+    instance.LOOKANGLE_KEY = Utilities.StateVarKey[System.Double](instance.Asset.Name + '.' + 'look_angle(rad)')
+    instance.addKey(instance.LOOKANGLE_KEY)
+'
+
+* Calculate the look angle and add the value to a state profile in the `CanPerform()` method.
+`
+        pos_norm = -m_SC_pos_at_ts_ECI / Matrix[System.Double].Norm(-m_SC_pos_at_ts_ECI)
+        pv_norm = m_pv / Matrix[System.Double].Norm(m_pv)
+        look_angle = Math.Acos(Matrix[System.Double].Dot(pos_norm, pv_norm))
+        event.State.SetProfile(self.LOOKANGLE_KEY, HSFProfile[System.Double](ts, look_angle))
+`
 
 Then add constraint.
 Then look at data.

@@ -33,12 +33,12 @@ So, let's get to it, here are the steps:
 
 ### Add the look angle as a state in the xml model
 
-First we need to add a `look_angle` state to the `camera.py` code.  Go ahead and rename the code `camera_look.py` just to keep things separate.  In this case, we can calculate the look angle by taking the inverse cosine of the dot product between the spacecraft pointing vector and the negative of the spacecraft position vector (normalized of course).
+First we need to add a `Look_Angle(rad)` state to the system model.  Rename the system model file to myFirstHSFSystem_look.xml, and add the <IC> tag for the `Look_Angle(rad)` as shown in the modified code below.
 
     <SUBSYSTEM
        subsystemName = "Camera_look"
        Type="scripted"
-             src="camera_look.py"
+       src="camera_look.py"
        className="camera_look">
        <IC type="Matrix" key="ECI_Pointing_Vector(XYZ)" value="[0.0; 0.0; 0.0]"></IC>
        <IC type="Double" key="Look_Angle(rad)" value="0.0"></IC>
@@ -47,6 +47,8 @@ First we need to add a `look_angle` state to the `camera.py` code.  Go ahead and
 Notice we updated the name of the subsystem, `subsystemName = "Camera_look"`, along with the source file for the python script, and the className.  The most important update is the new `<IC>` tag.  Whenever an initial condition (IC) is added to the model file, a new state is being defined.  The new state is of `type Double` has a key `Look_Angle(rad)` since the look angle is calculated and stored in radians, and an initial value of 0.0.
 
 ### Update the camera_look.py script
+
+Go ahead and rename the code `camera_look.py` just to keep things separate.  In this case, we can calculate the look angle by taking the inverse cosine of the dot product between the spacecraft pointing vector and the negative of the spacecraft position vector (normalized of course).
 
 * Change the name of the python class
 
@@ -70,7 +72,7 @@ Be sure to update the `CanExtend()` and `DependencyCollector()` methods as well.
 
 ### Add constraint to the system model
 
-Constraints are child tags of the Asset tag.  Constraints are on the same level as Subsystems since the can be applied to any Subsystem.  Add a <Constraint> as follows, under the `Camera_look` subsystem.
+Constraints are child tags of the Asset tag.  Constraints are on the same level as Subsystems since the can be applied to any Subsystem.  Add a <Constraint> as follows, under the `Camera_look` subsystem in the myFirstHSFSystem_look.xml model file.
 
     <CONSTRAINT
         value="0.5"
@@ -88,7 +90,6 @@ The <Constraint> tag requires the following:
 * name - give the constraint a name.  In this example, we use `look_angle_constraint`
 * <STATEVAR> - this is a child tag of the <CONSTRAINT> tag indicating the `type` and `key` of the state variable being constrained.  In this example, we are constraining the state `Look_Angle(rad)` which is of type `Double`.
 
-Now run Horizon from the command 
+Now run Horizon from the Command Prompt by typing: Horizon -s myFirstHSFScenario.xml -t myFirstHSFTargetDeck.xml -m myFirstHSFSystem_look.xml This command will run Horizon with the scenario (-s), target deck (-t), and model (-m) files we created.  You should notice a message showing up in the Command Prompt that a constraint has failed.  This means the camera can physically look at a target, but the constraint (or requirement) of a maximum look angle of 0.5 radians is being enforced and those tasks that violate the constraint will not be added to a potential schedule.
 
-Then look at data.
-Notice we have a valid schedule (valid in the sense the physics AND requirements are not violated)
+Now, open up the final schedule.  You will notice that the proposed schedule is different now that the constraint has been added.  If you open the look angle data file, you will see that the look angle never exceeds 0.5 radians.  So, we are now left with a physically valid schedule (based on the geometry of a spacecraft in orbit looking at Earth) and a verified requirement that the look angle shall not exceed 0.5 radians.  Pretty cool!

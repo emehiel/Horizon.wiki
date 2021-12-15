@@ -34,14 +34,14 @@ First we need to add a `look_angle` state to the `camera.py` code.  Go ahead and
 ### Add the look angle as a state in the xml model
 
 `
-   <SUBSYSTEM
-      subsystemName = "Camera_look"
-      Type="scripted"
-            src="camera_look.py"
-      className="camera_look">
-      <IC type="Matrix" key="ECI_Pointing_Vector(XYZ)" value="[0.0; 0.0; 0.0]"></IC>
-      <IC type="Double" key="Look_Angle(rad)" value="0.0"></IC>
-    </SUBSYSTEM>
+    <SUBSYSTEM
+       subsystemName = "Camera_look"
+       Type="scripted"
+             src="camera_look.py"
+       className="camera_look">
+       <IC type="Matrix" key="ECI_Pointing_Vector(XYZ)" value="[0.0; 0.0; 0.0]"></IC>
+       <IC type="Double" key="Look_Angle(rad)" value="0.0"></IC>
+     </SUBSYSTEM>
 `
 
 Notice we updated the name of the subsystem, `subsystemName = "Camera_look"`, along with the source file for the python script, and the className.  The most important update is the new `<IC>` tag.  Whenever an initial condition (IC) is added to the model file, a new state is being defined.  The new state is of `type Double` has a key `Look_Angle(rad)` since the look angle is calculated and stored in radians, and an initial value of 0.0.
@@ -63,7 +63,7 @@ Be sure to update the `CanExtend()` and `DependencyCollector()` methods as well.
 `
     instance.LOOKANGLE_KEY = Utilities.StateVarKey[System.Double](instance.Asset.Name + '.' + 'look_angle(rad)')
     instance.addKey(instance.LOOKANGLE_KEY)
-'
+`
 
 * Calculate the look angle and add the value to a state profile in the `CanPerform()` method.
 

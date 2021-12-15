@@ -18,8 +18,8 @@ This concept of modularity requires the user to define clear subsystem model bou
 
 In the HSF-MP, a _Constraint_ is defined as:
 
-A restriction placed on values within the state, and the list of subsystems that must execute prior to the Boolean evaluation of satisfaction of the constraint. Also the main functional system simulation block, in that in order to check if a task can be completed, the scheduler checks that each 
-constraint is satisfied, indirectly checking the subsystems.
+_A restriction placed on values within the state, and the list of subsystems that must execute prior to the Boolean evaluation of satisfaction of the constraint. Also the main functional system simulation block, in that in order to check if a task can be completed, the scheduler checks that each 
+constraint is satisfied, indirectly checking the subsystems._
 
 This is a complicated way of saying, constraints are limitations to the value of states that the system is allowed to take on.  In a lot of ways, a constraint is really synonymous with a systems engineering _requirement_.  Putting the idea of a system constraint with the role of the system model, we have another fundamental view of the HSF-MP.
 

@@ -21,11 +21,11 @@ In the HSF-MP, a _Constraint_ is defined as:
 _A restriction placed on values within the state, and the list of subsystems that must execute prior to the Boolean evaluation of satisfaction of the constraint. Also the main functional system simulation block, in that in order to check if a task can be completed, the scheduler checks that each 
 constraint is satisfied, indirectly checking the subsystems._
 
-This is a complicated way of saying, constraints are limitations to the value of states that the system is allowed to take on.  In a lot of ways, a constraint is really synonymous with a systems engineering _requirement_.  Putting the idea of a system constraint with the role of the system model, we have another fundamental view of the HSF-MP.
+This is a complicated way of saying, constraints are limitations to the value of states that the system is allowed to take on.  In a lot of ways, a constraint is really synonymous with a systems engineering _requirement_.  Combining the idea of a system constraint with the role of the system model, we have another fundamental view of the HSF-MP.
 
 _The system model is a model of what the system can do (from a physics point of view) and a constraint is a limitation on what the system should do (from a requirements point of view)._
 
-So, let's get down to it and add a constraint to the simple model we developed in the previous tutorial on setting up your first simulation scenario (ADD LINK).  In this case, we are going to constrain the angle from the Nadir vector to the target vector.  This angle is often referred to as the _look angle_.  This is a good example because physically, the spacecraft can't see the target if it is over Earth's Horizon (the physical part) but we as the builders of the spacecraft may want to limit the look angle for other design considerations (the requirements part).  First we need to add a state to the model and calculate the look angle.
+So, let's get down to it and add a constraint to the simple model we developed in the previous tutorial on setting up your [first simulation scenario](https://github.com/emehiel/Horizon/wiki/My-First-HSF-Project).  In this case, we are going to constrain the angle from the Nadir vector to the target vector.  This angle is often referred to as the _look angle_.  This is a good example because physically, the spacecraft can't see the target if it is over Earth's Horizon (the physical part) but we as the builders of the spacecraft may want to limit the look angle for other design considerations (the requirements part).  First we need to add a state to the model and calculate the look angle.
 
 ## Add a Constraint to the system
 

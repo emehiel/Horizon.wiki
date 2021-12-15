@@ -194,11 +194,11 @@ This code tells HSF that this python code represents an instance of an HSFSubsys
         ts = event.GetTaskStart(self.Asset)
         
         position = self.Asset.AssetDynamicState
-        m_SC_pos_at_ts_ECI = position.PositionECI(ts)
-        m_target_pos_at_ts_ECI = event.GetAssetTask(self.Asset).Target.DynamicState.PositionECI(ts)
-        m_pv = m_target_pos_at_ts_ECI - m_SC_pos_at_ts_ECI
+        scPositionECI = position.PositionECI(ts)
+        targetPositionECI = event.GetAssetTask(self.Asset).Target.DynamicState.PositionECI(ts)
+        pointingVectorECI = targetPositionECI - scPositionECI
 
-        event.State.SetProfile(self.POINTVEC_KEY, HSFProfile[Matrix[System.Double]](ts, m_pv))
+        event.State.SetProfile(self.POINTVEC_KEY, HSFProfile[Matrix[System.Double]](ts, pointingVectorECI))
         event.SetTaskStart(self.Asset, ts)
 
         return True

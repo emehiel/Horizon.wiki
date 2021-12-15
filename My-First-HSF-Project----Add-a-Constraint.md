@@ -52,12 +52,12 @@ Be sure to update the `CanExtend()` and `DependencyCollector()` methods as well.
 
 * Import the Math library (we need the `Acos()` function)
 
-   from System import Func, Delegate, Math
+        from System import Func, Delegate, Math
 
 * Register the new state variable `LOOKANGLE_KEY` in the constructor.
 
-    instance.LOOKANGLE_KEY = Utilities.StateVarKey[System.Double](instance.Asset.Name + '.' + 'look_angle(rad)')
-    instance.addKey(instance.LOOKANGLE_KEY)
+        instance.LOOKANGLE_KEY = Utilities.StateVarKey[System.Double](instance.Asset.Name + '.' + 'look_angle(rad)')
+        instance.addKey(instance.LOOKANGLE_KEY)
 
 * Calculate the look angle and add the value to a state profile in the `CanPerform()` method.
 

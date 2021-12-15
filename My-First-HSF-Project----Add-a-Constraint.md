@@ -32,6 +32,7 @@ So, let's get down to it and add a constraint to the simple model we developed i
 First we need to add a `look_angle` state to the `camera.py` code.  Go ahead and rename the code `camera_look.py` just to keep things separate.  In this case, we can calculate the look angle by taking the inverse cosine of the dot product between the spacecraft pointing vector and the negative of the spacecraft position vector (normalized of course).  So here are the steps:
 
 ### Add the look angle as a state in the xml model
+
 `
    <SUBSYSTEM
       subsystemName = "Camera_look"
@@ -64,6 +65,7 @@ Be sure to update the `CanExtend()` and `DependencyCollector()` methods as well.
 '
 
 * Calculate the look angle and add the value to a state profile in the `CanPerform()` method.
+
 `
         pos_norm = -m_SC_pos_at_ts_ECI / Matrix[System.Double].Norm(-m_SC_pos_at_ts_ECI)
         pv_norm = m_pv / Matrix[System.Double].Norm(m_pv)

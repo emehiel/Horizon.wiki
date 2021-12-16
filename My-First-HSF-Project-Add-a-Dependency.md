@@ -1,1 +1,15 @@
 # A simple system with two Subsystems, a single dependency and a constraint
+
+Now that we have one subsystem with a constraint modeled in our scenario, we can turn to another important concept within the Horizon Simulation Framework Modeling Paradigm (HSF-MP), _Dependencies_.  Recall from the tutorial on adding constraints we covered the HSF-MP fundamental concept of modularity to avoid model creep.  Dependencies are a key concept to help the user avoid this toxic error when folks start modeling a system.  Simply put, deciding where one subsystem model ends and where another subsystem model begins is difficult because sometimes those boundaries seem arbitrary or are not well defined.  A common mistake is to combine different aspects of different subsystems into one subsystem.  This is what we mean by _model creep_.
+
+## Subsystem interfaces
+
+For example, our `camera` subsystem is going to take pictures.  Those pictures are then going to be stored in memory somewhere before being downlinked to the ground.  It seems easy enough to define a memory state variable within the camera subsystem and then track when pictures are added to memory and then removed from memory when they are downlinked, right?  But now, the camera subsystem model is actually modeling three distinct subsystems typical of a spacecraft; camera, data recorder, communications system.  From a systems engineering perspective, we would never design all three systems simultaneously as one set of requirements.  It would be better, and more disciplined, to design each subsystem independently and to define the interface between the subsystems.  We would derive subsystem requirements based on flowing system level requirements through the subsystems and interfaces.  This is where dependencies come in.
+
+## Compact models
+
+Within the HSF-MP, a dependency is very similar to a subsystem interface.  In our example, the camera generates an image file, the files is then stored on the data recorder.  The camera doesn't care about how the image is stored or the other internal workings of the data recorder, and the data recorder really doesn't care where the image file came from.  Be separating these subsystems, we can let each subsystem do what it knows how to do.  In the HSF-MP, this concept is know as _model compactness_.  Each model should be as compact and self-contained as possible.  Compact models are easier to manage, reuse, and define.  Designing compact models can be difficult and exactly where I draw my model boundary could be different then where you draw yours, but in either case, the line should be defensible and based on sound system engineering principles.
+
+## Dependencies as translators
+
+Another way we think of dependencies within the HSF-MP is as a translator.  The dependencies tell one subsystem how to translate the state of another subsystem into information it needs.  As such, HSF dependencies are functional in nature and can be written in python.  In the case of the camera and the data recorder, 

@@ -12,4 +12,5 @@ Within the HSF-MP, a dependency is very similar to a subsystem interface.  In ou
 
 ## Dependencies as translators
 
-Another way we think of dependencies within the HSF-MP is as a translator.  The dependencies tell one subsystem how to translate the state of another subsystem into information it needs.  As such, HSF dependencies are functional in nature and can be written in python.  In the case of the camera and the data recorder, 
+Another way we think of dependencies within the HSF-MP is as a translator.  The dependencies tell one subsystem how to translate the state of another subsystem into information it needs.  As such, HSF dependencies are functional in nature and can be written in python.  In the case of the camera and the data recorder, the camera model determines if an image was taken, the data recorder needs to know how large the file is and when the image was taken.  The dependency between the two subsystems converts the image into the number of bits (and other relevant information) to store in the file on the data recorder.  In this example, the dependency function translates what the camera taking an image means for the information stored on the data recorder.
+

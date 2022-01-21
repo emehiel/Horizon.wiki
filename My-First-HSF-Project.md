@@ -13,9 +13,9 @@ All input files to HSF are written using XML.  Some tags are required, some are 
 
     <SCENARIO scenarioName="myFirstHSFScenario">
 	    <SIMULATION_PARAMETERS
-		simStartJD="2459295.0"
-		simStartSeconds="0.0"
-		simEndSeconds="5504">
+		SimStartJD="2459295.0"
+		SimStartSeconds="0.0"
+		SimEndSeconds="5504">
 	    </SIMULATION_PARAMETERS>
 
 	    <SCHEDULER_PARAMETERS

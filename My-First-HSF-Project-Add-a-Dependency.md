@@ -30,5 +30,18 @@ As will all scripting in HSF, the dependency function needs to be identified in 
       <DEPENDENCY subsystemName="Camera_look" fcnName="DataBufferFromCamera.asset1"/>
     </SUBSYSTEM>
 
-### Add a Dependency to camera.py
+### Add a Dependency to camera_look.py
+Add:
+
+  BufferDepFunc = Func[Event,  Utilities.HSFProfile[System.Double]](self.BUFFERSUB_NewDataProfile_CAMERA_LOOKSUB)
+  dep.Add("DataBufferFromCamera" + "." + self.Asset.Name, BufferDepFunc)
+
+to the 'camera_look.py' class definition, 'GetDependencyDictionary(self)'
+
+Also add the method
+
+  def BUFFERSUB_NewDataProfile_CAMERA_LOOKSUB(self, event):
+    return event.State.GetProfile(self.PIXELS_KEY) / 500
+
+
 ### Run Horizon and Review Results

@@ -19,5 +19,16 @@ Another way we think of dependencies within the HSF-MP is as a translator.  The 
 As will all scripting in HSF, the dependency function needs to be identified in the HSF XML Model file and then the location of the Python script needs to be given.  First, let's add an additional subsystem.
 
 ### Add a Data Recorder subsystem
+
+    <SUBSYSTEM
+      subsystemName = "dataBuffer"
+      Type="scripted"
+      src="dataBuffer.py"
+      className="dataBuffer"
+      bufferSize="500">
+      <IC type="Double" key="dataBufferFillRatio" value="0.0"/>
+      <DEPENDENCY subsystemName="Camera_look" fcnName="DataBufferFromCamera.asset1"/>
+    </SUBSYSTEM>
+
 ### Add a Dependency to camera.py
 ### Run Horizon and Review Results

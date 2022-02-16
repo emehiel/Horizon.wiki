@@ -38,4 +38,8 @@ Add some failure analysis...
 [Schedule Failure Analysis Within the Horizon Simulation Framework](http://find.lib.calpoly.edu/books/record?id=b2789517)
 by Ian Lunsford, Cal Poly, 2016
 
+Modeling a Sounding Rocket...
+[Modeling and Simulation of a Sounding Rocket Active Stabilization System](https://digitalcommons.calpoly.edu/theses/1735/)
+by Steven MacLean, Cal Poly, 2017
+
 ## Examples of Lit Reviews and Proposal Presentations

@@ -5,7 +5,7 @@ The first version of the HSF...
 by Cory O'Connor, Cal Poly, 2007
 
 Add some Evolutionary Algorithms... [Depreciated]
-[Task Scheduling Through a Hybrid Genetic Algorithm: An Update to the Horizon Simulation Framework : A Thesis](http://find.lib.calpoly.edu/books/record?id=b1934560)
+[Task Scheduling Through a Hybrid Genetic Algorithm: An Update to the Horizon Simulation Framework : A Thesis](https://csu-calpoly.primo.exlibrisgroup.com/permalink/01CALS_PSU/1qh1nk7/alma991001664029702920)
 by Derek Seibel, Cal Poly, 2008
 
 Work on orbital propagators...

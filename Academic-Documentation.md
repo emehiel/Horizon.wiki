@@ -54,7 +54,7 @@ Space Telescope Network Design...
 [CubeSat Astronomy Mission Modeling Using the Horizon Simulation Framework](http://digitalcommons.calpoly.edu/theses/2067)
 by Alex Johnson, Cal Poly 2019
 
-## Examples of Lit Reviews and Proposal Presentations
+## Thesis Outline Fundamentals
 
 A basic outline of a good thesis contains three parts.  The first part is the combination of your introduction and literature review.  The second part contains the approach, methodology, results, and analysis, of your project.  Finally, end with a third section with a conclusion and discussion of future work.  All three parts typically result in 5-6 chapters depending on how you decide to organize your content.
 
@@ -77,3 +77,5 @@ Finally, to finalize the thesis, you want to provide the reader with a standard 
 * Other stuff
 
 Don't forget to include any appendices (detailed derivations, tables, etc.) and a list of your references.  Also, you want to open your thesis with a solid, SELF CONTAINED, abstract.  The abstract should not reference the thesis or any other document.  It should provide the reader with an overview of the project, and the significant findings or results.
+
+## Examples of Lit Reviews and Proposal Presentations

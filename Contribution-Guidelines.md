@@ -24,7 +24,7 @@ To navigate our codebase with confidence, see [the introduction to working in th
 
 #### Create a new issue
 
-If you spot a problem with the docs, [search if an issue already exists](https://docs.github.com/en/github/searching-for-information-on-github/searching-on-github/searching-issues-and-pull-requests#search-by-the-title-body-or-comments). If a related issue doesn't exist, you can open a new issue using a relevant [issue form](https://github.com/github/docs/issues/new/choose). 
+If you spot a problem with the docs, [search if an issue already exists](https://github.com/emehiel/Horizon/issues). If a related issue doesn't exist, you can open a new issue using a relevant [issue form](https://github.com/emehiel/Horizon/issuesnew/choose). 
 
 #### Solve an issue
 
@@ -35,8 +35,6 @@ Scan through our [existing issues](https://github.com/github/docs/issues) to fin
 #### Make changes in the UI
 
 Click **Make a contribution** at the bottom of any docs page to make small changes such as a typo, sentence fix, or a broken link. This takes you to the `.md` file where you can make your changes and [create a pull request](#pull-request) for a review. 
-
- <img src="./assets/images/contribution_cta.png" width="300" height="150" /> 
 
 #### Make changes locally
 
@@ -57,13 +55,11 @@ Click **Make a contribution** at the bottom of any docs page to make small chang
 
 4. Create a working branch and start with your changes!
 
-**Please add a unit test and any applicable integration tests to any new feature or change in the code base.**  Click here to learn more about unit testing and Horizon
+**Please add a unit test and any applicable integration tests to any new feature or change in the code base.**  [Click here](https://github.com/emehiel/Horizon/wiki/Unit-Test-and-Integration-Test-Guidelines.md) to learn more about unit testing and Horizon
 
 ### Commit your update
 
-Commit the changes once you are happy with them. See [Atom's contributing guide](https://github.com/atom/atom/blob/master/CONTRIBUTING.md#git-commit-messages) to know how to use emoji for commit messages.
-
-Once your changes are ready, don't forget to [self-review](/contributing/self-review.md) to speed up the review process:zap:.
+Commit the changes once you are happy with them. 
 
 ### Pull Request
 
@@ -80,9 +76,8 @@ Once you submit your PR, a Docs team member will review your proposal. We may as
 
 Congratulations :tada::tada: The GitHub team thanks you :sparkles:. 
 
-Once your PR is merged, your contributions will be publicly visible on the [GitHubs docs](https://docs.github.com/en). 
+Once your PR is merged, your contributions will be publicly visible on the Horizon <code> page 
 
-Now that you are part of the GitHub docs community, see how else you can [contribute to the docs](/contributing/types-of-contributions.md).
 
 ## Windows
 

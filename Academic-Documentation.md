@@ -78,4 +78,13 @@ Finally, to finalize the thesis, you want to provide the reader with a standard 
 
 Don't forget to include any appendices (detailed derivations, tables, etc.) and a list of your references.  Also, you want to open your thesis with a solid, SELF CONTAINED, abstract.  The abstract should not reference the thesis or any other document.  It should provide the reader with an overview of the project, and the significant findings or results.
 
+##Common Thesis parts/sections
+* Introduction
+* Background/Lit Review
+* Methodology/Approach
+* Results
+* Conclusion/Future Work
+* Bibliography
+* Appendicies
+
 ## Examples of Lit Reviews and Proposal Presentations

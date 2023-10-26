@@ -88,3 +88,17 @@ Don't forget to include any appendices (detailed derivations, tables, etc.) and 
 * Appendices
 
 ## Examples of Lit Reviews and Proposal Presentations
+
+The goal of a thesis proposal is threefold:
+
+* 
+### Typical Proposal Sections Include:
+
+* Introduction/Background to the topic
+* Thesis Statement
+* Proposed Scope of Work
+* Work to Date
+* Proposed Schedule and Risks
+* Desired Outcomes (what does success look like?  How will the committee know you are done?)
+* Questions?
+* References

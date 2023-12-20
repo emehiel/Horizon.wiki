@@ -97,7 +97,7 @@ HSF system files contain the following minimum XML tags and attributes:
         </DynamicState>
         <SUBSYSTEM
 	    subsystemName = "Camera"
-	    Type="scripted"
+	    type="scripted"
             src="Camera.py"
 	    className="camera">
             <IC type="Matrix" key="ECI_Pointing_Vector(XYZ)" value="[0.0; 0.0; 0.0]"></IC>
@@ -182,7 +182,7 @@ For this project, we want the camera to record the pointing vector to the target
         instance.Asset = asset
         instance.Name = instance.Asset.Name + '.' + node.Attributes['subsystemName'].Value.ToString().ToLower()
 
-        instance.POINTVEC_KEY = Utilities.StateVarKey[Utilities.Matrix[System.Double]](instance.Asset.Name + '.' + 'eci_pointing_vector(xyz)')
+        instance.POINTVEC_KEY = Utilities.StateVariableKey[Utilities.Matrix[System.Double]](instance.Asset.Name + '.' + 'eci_pointing_vector(xyz)')
         instance.addKey(instance.POINTVEC_KEY)
 
         return instance

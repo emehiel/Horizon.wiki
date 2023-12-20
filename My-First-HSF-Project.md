@@ -11,19 +11,21 @@ In this case, we are going to build a simple model of a spacecraft in LEO with o
 
 All input files to HSF are written using XML.  Some tags are required, some are optional, and some are defined by the user for use in the simulation.  The first required XML file is one that describes the basics of the simulation scenario.  As such, this input file requires three XML tags with a few attributes.  They are:
 
-    <SCENARIO scenarioName="myFirstHSFScenario">
-	    <SIMULATION_PARAMETERS
-		SimStartJD="2459295.0"
-		SimStartSeconds="0.0"
-		SimEndSeconds="5504">
-	    </SIMULATION_PARAMETERS>
+```html
+<SCENARIO scenarioName="myFirstHSFScenario">
+    <SIMULATION_PARAMETERS
+        SimStartJD="2459295.0"
+        SimStartSeconds="0.0"
+        SimEndSeconds="5504">
+    </SIMULATION_PARAMETERS>
 
-	    <SCHEDULER_PARAMETERS
-		maxNumSchedules="10"
-		numSchedCropTo="5"
-		simStepSeconds="15">
-	    </SCHEDULER_PARAMETERS>
-    </SCENARIO>
+    <SCHEDULER_PARAMETERS
+	maxNumSchedules="10"
+	numSchedCropTo="5"
+	simStepSeconds="15">
+    </SCHEDULER_PARAMETERS>
+</SCENARIO>
+```
 
 The <SCENARIO> tag allows you to name the scenario you are simulating and contains the two tags, <SIMULATION_PARAMETERS> and <SCHEDULE_PARAMETERS>.  Both tags contain three attributes.
 
@@ -47,6 +49,7 @@ Formally, a `Task` is defined as, _An action to be performed at a target, with l
 
 The HSF Target Deck has the following tags and attributes:
 
+```html
     <TARGETDECK>
 	    <TARGET
 		TargetName = "imagetarget1"
@@ -61,6 +64,7 @@ The HSF Target Deck has the following tags and attributes:
 		</DynamicState>
 	    </TARGET>
     </TARGETDECK>
+```
 
 In this case, there is only one target in the target deck, but we could simply add more targets to the target deck if we wanted.  A `Target` requires the `TargetName`, `TargetType`, `Value` attributes, and the <DynamicState> tag.  The `TargetName` is for convivence, the `TargetType` is defined be the user and can be used by the subsystem models (more in next section), and `Value` is used by the Schedule Evaluator as part of the breadth first schedule building process.  The <Dynamic State> tag tells HSF about how the target can (or cannot) move around.  In this case, the `DynamicStateType` is set to `STATIC_LLA` meaning the target does not move (static) and is defined using components of Latitude, Longitude, and Altitude.  The initial conditions for the target are defined by the <ICs> tag.  Since the target is static, it will start and stay at the initial conditions for all time.  There are several other ways to define the <DynamicState> tag.
 
@@ -86,7 +90,7 @@ Create a Target Deck in the same folder as the Scenario file named _myFirstHSFTa
 Finally, we need to create a model file that is used to determine if a subsystem can perform a task.  In this tutorial, the system is a simple spacecraft is orbit taking pictures of the targets, but in general, the model you create can be far more complicated and is highly customizable by using python scripts.  We will start simple and add more capability in additional tutorials.
 
 HSF system files contain the following minimum XML tags and attributes:
-
+```html
     <MODEL>
       <ASSET assetName="Asset1">
         <DynamicState
@@ -104,6 +108,7 @@ HSF system files contain the following minimum XML tags and attributes:
         </SUBSYSTEM>
       </ASSET>
     </MODEL>
+```
 
 The first tag, <MODEL> lets HSF know we are defining a model.  The second tag, <ASSET> lets HSF know we are building a new `Asset`.  In it's basic form, and `Asset` is a collection of <SUBSYTEM> tags with a <DyanmicState> tag.  Another way to say it, is that an `Asset` is the spacecraft with a location defined over time.
 
@@ -125,6 +130,7 @@ The HSF repo contains a subsystem python template with all the functions that ne
 
 The python subsystem template looks like the following:
 
+```python
     import sys
     import clr
     import System.Collections.Generic
@@ -168,6 +174,7 @@ The python subsystem template looks like the following:
             return super(GenericSubsystem, self).CanExtend(event, universe, extendTo)
         def DependencyCollector(self, currentEvent):
             return super(GenericSubsystem, self).DependencyCollector(currentEvent)
+```
 
 The first dozen or so lines obviously import various python and HSF libraries.  The important part of the template starts with the class definition for the GenericSubsystem.  The python subsystem is instantiated as a python instance of a C# subsystem base class.  Hence, the default class to `super`.
 
@@ -176,6 +183,7 @@ For this project, we want the camera to record the pointing vector to the target
 1. Change the name of the class to `Camera` this name needs to match the name given in the <SUBSYSTEM> tag.  To make this change complete, you also need to change the call to `GenericSubsystem` in the `CanExtend` and `DependencyCollector` methods.
 2. In the constructor, replace the line `pass` with the following lines of code:
 
+```python
         instance = HSFSystem.Subsystem.__new__(cls)
         instance.Asset = asset
         instance.Name = instance.Asset.Name + '.' + node.Attributes['subsystemName'].Value.ToString().ToLower()
@@ -184,11 +192,12 @@ For this project, we want the camera to record the pointing vector to the target
         instance.addKey(instance.POINTVEC_KEY)
 
         return instance
+```
 
 This code tells HSF that this python code represents an instance of an HSFSystem.Subsystem, instantiates that object, assigns the subsystem instance to the calling Asset, and then registers the state variable which represents the pointing vector we want to track.  In HSF, state variables are stored as <key, value> pairs.
 
 3. In the `CanPerform` method, replace the call to `super` with the following lines of code:
-
+```python
         ts = event.GetTaskStart(self.Asset)
         
         position = self.Asset.AssetDynamicState
@@ -201,6 +210,7 @@ This code tells HSF that this python code represents an instance of an HSFSystem
         event.SetTaskEnd(self.Asset, ts + 3.0)
 
         return True
+```
 
 Save the file as _Camera.py_ in the same folder as the HSF executable.
 

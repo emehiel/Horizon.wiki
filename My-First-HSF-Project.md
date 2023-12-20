@@ -99,7 +99,7 @@ HSF system files contain the following minimum XML tags and attributes:
 	    subsystemName = "Camera"
 	    type="scripted"
             src="Camera.py"
-	    className="camera">
+	    className="Camera">
             <IC type="Matrix" key="ECI_Pointing_Vector(XYZ)" value="[0.0; 0.0; 0.0]"></IC>
         </SUBSYSTEM>
       </ASSET>

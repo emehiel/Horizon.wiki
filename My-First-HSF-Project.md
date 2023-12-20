@@ -100,7 +100,7 @@ HSF system files contain the following minimum XML tags and attributes:
 	    type="scripted"
             src="Camera.py"
 	    className="Camera">
-            <IC type="Matrix" key="ECI_Pointing_Vector(XYZ)" value="[0.0; 0.0; 0.0]"></IC>
+            <STATE type="Matrix" key="ECI_Pointing_Vector(XYZ)" value="[0.0; 0.0; 0.0]"></STATE>
         </SUBSYSTEM>
       </ASSET>
     </MODEL>

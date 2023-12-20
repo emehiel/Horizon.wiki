@@ -198,6 +198,7 @@ This code tells HSF that this python code represents an instance of an HSFSystem
 
         event.State.AddValue(self.POINTVEC_KEY, ts, pointingVectorECI)
         event.SetTaskStart(self.Asset, ts)
+        event.SetTaskEnd(self.Asset, ts + 3.0)
 
         return True
 

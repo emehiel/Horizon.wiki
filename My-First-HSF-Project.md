@@ -196,7 +196,7 @@ This code tells HSF that this python code represents an instance of an HSFSystem
         targetPositionECI = event.GetAssetTask(self.Asset).Target.DynamicState.PositionECI(ts)
         pointingVectorECI = targetPositionECI - scPositionECI
 
-        event.State.SetProfile(self.POINTVEC_KEY, HSFProfile[Matrix[System.Double]](ts, pointingVectorECI))
+        event.State.AddValue(self.POINTVEC_KEY, ts, pointingVectorECI)
         event.SetTaskStart(self.Asset, ts)
 
         return True

@@ -140,12 +140,10 @@ The python subsystem template looks like the following:
 
     import System.Xml
     import HSFSystem
-    ~~import HSFSubsystem~~
     import MissionElements
     import Utilities
     import HSFUniverse
     import UserModel
-    ~~from HSFSubsystem import *~~
     from HSFSystem import *
     from System.Xml import XmlNode
     from Utilities import *

@@ -203,7 +203,7 @@ This code tells HSF that this python code represents an instance of an HSFSystem
 
         return True
 
-Save the file as _camera.py_ in the same folder as the HSF executable.
+Save the file as _Camera.py_ in the same folder as the HSF executable.
 
 ## Run HSF
 

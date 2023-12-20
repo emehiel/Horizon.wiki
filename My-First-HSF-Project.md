@@ -96,9 +96,9 @@ HSF system files contain the following minimum XML tags and attributes:
           </EOMS>
         </DynamicState>
         <SUBSYSTEM
-	    subsystemName = "camera"
+	    subsystemName = "Camera"
 	    Type="scripted"
-            src="camera.py"
+            src="Camera.py"
 	    className="camera">
             <IC type="Matrix" key="ECI_Pointing_Vector(XYZ)" value="[0.0; 0.0; 0.0]"></IC>
         </SUBSYSTEM>
@@ -140,12 +140,12 @@ The python subsystem template looks like the following:
 
     import System.Xml
     import HSFSystem
-    import HSFSubsystem
+    ~~import HSFSubsystem~~
     import MissionElements
     import Utilities
     import HSFUniverse
     import UserModel
-    from HSFSubsystem import *
+    ~~from HSFSubsystem import *~~
     from HSFSystem import *
     from System.Xml import XmlNode
     from Utilities import *
@@ -156,7 +156,7 @@ The python subsystem template looks like the following:
     from System.Collections.Generic import Dictionary
     from IronPython.Compiler import CallTarget0
 
-    class GenericSubsystem(HSFSubsystem.Subsystem):
+    class GenericSubsystem(HSFSystem.Subsystem):
         def __new__(cls, node, asset):
             pass
         def GetDependencyDictionary(self):
@@ -175,10 +175,10 @@ The first dozen or so lines obviously import various python and HSF libraries.  
 
 For this project, we want the camera to record the pointing vector to the target at the start of the task.  To do this, do the following:
 
-1. Change the name of the class to `camera` this name needs to match the name given in the <SUBSYSTEM> tag.  To make this change complete, you also need to change the call to `GenericSubsystem` in the `CanExtend` and `DependencyCollector` methods.
+1. Change the name of the class to `Camera` this name needs to match the name given in the <SUBSYSTEM> tag.  To make this change complete, you also need to change the call to `GenericSubsystem` in the `CanExtend` and `DependencyCollector` methods.
 2. In the constructor, replace the line `pass` with the following lines of code:
 
-        instance = HSFSubsystem.Subsystem.__new__(cls)
+        instance = HSFSystem.Subsystem.__new__(cls)
         instance.Asset = asset
         instance.Name = instance.Asset.Name + '.' + node.Attributes['subsystemName'].Value.ToString().ToLower()
 
@@ -187,7 +187,7 @@ For this project, we want the camera to record the pointing vector to the target
 
         return instance
 
-This code tells HSF that this python code represents an instance of an HSFSubsystem, instantiates that object, assigns the subsystem instance to the calling Asset, and then registers the state variable which represents the pointing vector we want to track.  In HSF, state variables are stored as <key, value> pairs.
+This code tells HSF that this python code represents an instance of an HSFSystem.Subsystem, instantiates that object, assigns the subsystem instance to the calling Asset, and then registers the state variable which represents the pointing vector we want to track.  In HSF, state variables are stored as <key, value> pairs.
 
 3. In the `CanPerform` method, replace the call to `super` with the following lines of code:
 

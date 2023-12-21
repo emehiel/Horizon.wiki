@@ -11,7 +11,7 @@ In this case, we are going to build a simple model of a spacecraft in LEO with o
 
 All input files to HSF are written using XML.  Some tags are required, some are optional, and some are defined by the user for use in the simulation.  The first required XML file is one that describes the basics of the simulation scenario.  As such, this input file requires three XML tags with a few attributes.  They are:
 
-```html
+```xml
 <SCENARIO scenarioName="myFirstHSFScenario">
     <SIMULATION_PARAMETERS
         SimStartJD="2459295.0"
@@ -49,21 +49,20 @@ Formally, a `Task` is defined as, _An action to be performed at a target, with l
 
 The HSF Target Deck has the following tags and attributes:
 
-```html
-    <TARGETDECK>
-	    <TARGET
-		TargetName = "imagetarget1"
-		TargetType = "LocationTarget"
-		Value = "3"
-                TaskType = "IMAGING"
-		MaxTimes = "10"
-		>
-		<DynamicState
-			DynamicStateType = "STATIC_LLA"
-			ICs = "[39.2945; -71.1559; 0]">
-		</DynamicState>
-	    </TARGET>
-    </TARGETDECK>
+```xml
+<TARGETDECK>
+    <TARGET
+	TargetName = "imagetarget1"
+	TargetType = "LocationTarget"
+	Value = "3"
+        TaskType = "IMAGING"
+	MaxTimes = "10">
+	<DynamicState
+	    DynamicStateType = "STATIC_LLA"
+	    ICs = "[39.2945; -71.1559; 0]">
+	</DynamicState>
+    </TARGET>
+</TARGETDECK>
 ```
 
 In this case, there is only one target in the target deck, but we could simply add more targets to the target deck if we wanted.  A `Target` requires the `TargetName`, `TargetType`, `Value` attributes, and the <DynamicState> tag.  The `TargetName` is for convivence, the `TargetType` is defined be the user and can be used by the subsystem models (more in next section), and `Value` is used by the Schedule Evaluator as part of the breadth first schedule building process.  The <Dynamic State> tag tells HSF about how the target can (or cannot) move around.  In this case, the `DynamicStateType` is set to `STATIC_LLA` meaning the target does not move (static) and is defined using components of Latitude, Longitude, and Altitude.  The initial conditions for the target are defined by the <ICs> tag.  Since the target is static, it will start and stay at the initial conditions for all time.  There are several other ways to define the <DynamicState> tag.
@@ -90,24 +89,27 @@ Create a Target Deck in the same folder as the Scenario file named _myFirstHSFTa
 Finally, we need to create a model file that is used to determine if a subsystem can perform a task.  In this tutorial, the system is a simple spacecraft is orbit taking pictures of the targets, but in general, the model you create can be far more complicated and is highly customizable by using python scripts.  We will start simple and add more capability in additional tutorials.
 
 HSF system files contain the following minimum XML tags and attributes:
-```html
-    <MODEL>
-      <ASSET assetName="Asset1">
+```xml
+<MODEL>
+    <ASSET assetName="Asset1">
         <DynamicState
-			DynamicStateType="PREDETERMINED_ECI"
-			ICs="[7378.137; 0.0; 0.0; 0.0; 6.02088; 4.215866]">
-          <EOMS EOMSType="orbital_EOMS">
-          </EOMS>
+	    DynamicStateType="PREDETERMINED_ECI"
+	    ICs="[7378.137; 0.0; 0.0; 0.0; 6.02088; 4.215866]">
+            <EOMS EOMSType="orbital_EOMS"></EOMS>
         </DynamicState>
         <SUBSYSTEM
 	    subsystemName = "Camera"
 	    type="scripted"
             src="Camera.py"
 	    className="Camera">
-            <STATE type="Matrix" key="ECI_Pointing_Vector(XYZ)" value="[0.0; 0.0; 0.0]"></STATE>
+            <STATE
+                type="Matrix"
+                key="ECI_Pointing_Vector(XYZ)"
+                value="[0.0; 0.0; 0.0]">
+            </STATE>
         </SUBSYSTEM>
-      </ASSET>
-    </MODEL>
+    </ASSET>
+</MODEL>
 ```
 
 The first tag, <MODEL> lets HSF know we are defining a model.  The second tag, <ASSET> lets HSF know we are building a new `Asset`.  In it's basic form, and `Asset` is a collection of <SUBSYTEM> tags with a <DyanmicState> tag.  Another way to say it, is that an `Asset` is the spacecraft with a location defined over time.
@@ -131,52 +133,52 @@ The HSF repo contains a subsystem python template with all the functions that ne
 The python subsystem template looks like the following:
 
 ```python
-    import sys
-    import clr
-    import System.Collections.Generic
-    import System
-    clr.AddReference('System.Core')
-    clr.AddReference('IronPython')
-    clr.AddReference('System.Xml')
-    clr.AddReferenceByName('Utilities')
-    clr.AddReferenceByName('HSFUniverse')
-    clr.AddReferenceByName('UserModel')
-    clr.AddReferenceByName('MissionElements')
-    clr.AddReferenceByName('HSFSystem')
+import sys
+import clr
+import System.Collections.Generic
+import System
+clr.AddReference('System.Core')
+clr.AddReference('IronPython')
+clr.AddReference('System.Xml')
+clr.AddReferenceByName('Utilities')
+clr.AddReferenceByName('HSFUniverse')
+clr.AddReferenceByName('UserModel')
+clr.AddReferenceByName('MissionElements')
+clr.AddReferenceByName('HSFSystem')
 
-    import System.Xml
-    import HSFSystem
-    import MissionElements
-    import Utilities
-    import HSFUniverse
-    import UserModel
-    from HSFSystem import *
-    from System.Xml import XmlNode
-    from Utilities import *
-    from HSFUniverse import *
-    from UserModel import *
-    from MissionElements import *
-    from System import Func, Delegate
-    from System.Collections.Generic import Dictionary
-    from IronPython.Compiler import CallTarget0
+import System.Xml
+import HSFSystem
+import MissionElements
+import Utilities
+import HSFUniverse
+import UserModel
+from HSFSystem import *
+from System.Xml import XmlNode
+from Utilities import *
+from HSFUniverse import *
+from UserModel import *
+from MissionElements import *
+from System import Func, Delegate
+from System.Collections.Generic import Dictionary
+from IronPython.Compiler import CallTarget0
 
-    class GenericSubsystem(HSFSystem.Subsystem):
-        def __new__(cls, node, asset):
-            pass
-        def GetDependencyDictionary(self):
-            dep = Dictionary[str, Delegate]()
-            return dep
-        def GetDependencyCollector(self):
-            return Func[Event,  Utilities.HSFProfile[System.Double]](self.DependencyCollector)
-        def CanPerform(self, event, universe):
-            return super(GenericSubsystem, self).CanPerform(event, universe)
-        def CanExtend(self, event, universe, extendTo):
-            return super(GenericSubsystem, self).CanExtend(event, universe, extendTo)
-        def DependencyCollector(self, currentEvent):
-            return super(GenericSubsystem, self).DependencyCollector(currentEvent)
+class GenericSubsystem(HSFSystem.Subsystem):
+    def __new__(cls, node, asset):
+        pass
+    def GetDependencyDictionary(self):
+        dep = Dictionary[str, Delegate]()
+        return dep
+    def GetDependencyCollector(self):
+        return Func[Event,  Utilities.HSFProfile[System.Double](self.DependencyCollector)
+    def CanPerform(self, event, universe):
+        return super(GenericSubsystem, self).CanPerform(event, universe)
+    def CanExtend(self, event, universe, extendTo):
+        return super(GenericSubsystem, self).CanExtend(event, universe, extendTo)
+    def DependencyCollector(self, currentEvent):
+        return super(GenericSubsystem, self).DependencyCollector(currentEvent)
 ```
 
-The first dozen or so lines obviously import various python and HSF libraries.  The important part of the template starts with the class definition for the GenericSubsystem.  The python subsystem is instantiated as a python instance of a C# subsystem base class.  Hence, the default class to `super`.
+The first dozen or so lines obviously import various python and HSF libraries.  In future versions, the HSF team plans to create a single HSF Python module that will be required to run Subsystem models.  The important part of the template starts with the class definition for the GenericSubsystem.  The python subsystem is instantiated as a python instance of a C# subsystem base class.  Hence, the default class to `super`.
 
 For this project, we want the camera to record the pointing vector to the target at the start of the task.  To do this, do the following:
 
@@ -184,14 +186,14 @@ For this project, we want the camera to record the pointing vector to the target
 2. In the constructor, replace the line `pass` with the following lines of code:
 
 ```python
-        instance = HSFSystem.Subsystem.__new__(cls)
-        instance.Asset = asset
-        instance.Name = instance.Asset.Name + '.' + node.Attributes['subsystemName'].Value.ToString().ToLower()
+instance = HSFSystem.Subsystem.__new__(cls)
+instance.Asset = asset
+instance.Name = instance.Asset.Name + '.' + node.Attributes['subsystemName'].Value.ToString().ToLower()
 
-        instance.POINTVEC_KEY = Utilities.StateVariableKey[Utilities.Matrix[System.Double]](instance.Asset.Name + '.' + 'eci_pointing_vector(xyz)')
-        instance.addKey(instance.POINTVEC_KEY)
+instance.POINTVEC_KEY = Utilities.StateVariableKey[Utilities.Matrix[System.Double]](instance.Asset.Name + '.' + 'eci_pointing_vector(xyz)')
+instance.addKey(instance.POINTVEC_KEY)
 
-        return instance
+return instance
 ```
 
 This code tells HSF that this python code represents an instance of an HSFSystem.Subsystem, instantiates that object, assigns the subsystem instance to the calling Asset, and then registers the state variable which represents the pointing vector we want to track.  In HSF, state variables are stored as <key, value> pairs.

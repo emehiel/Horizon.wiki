@@ -105,7 +105,8 @@ HSF system files contain the following minimum XML tags and attributes:
             <STATE
                 type="Matrix"
                 key="ECI_Pointing_Vector(XYZ)"
-                value="[0.0; 0.0; 0.0]">
+                value="[0.0; 0.0; 0.0]"
+                name="POINTVEC_KEY">
             </STATE>
         </SUBSYSTEM>
     </ASSET>
@@ -120,7 +121,7 @@ When an asset (or any other object that has a DynamicStateType that is not stati
 
 Finally, each `Asset` can have one or more <SUBSYSTEM> tags.  These tags are highly customizable and can point to various places within the HSF framework or to external python code.  The subsystem is named with the subsystemName attribute for convivence.  In this case, the attribute Type is set to _scripted_ meaning the state of the subsystem is determined by a python script.  Hence we need the python script location (the src attribute) and the name of the python class.  In most cases, this will be the same as the subsystemName, but they can be different if needed.
 
-Within a <SUBSYSTEM> we can define the initial conditions of any state we want to update and track with the system model using the <IC> tag.  Here we are going to track the pointing vector from the spacecraft to the target at the start of the task.  We need to supply the type of state variable we are defining (here the pointing vector is of type `Matrix`) and name and initial value of the state as a Key-Value pair.  Here we use "ECI_Pointing_Vector(XYZ)" as the name, and [0, 0, 0] as the initial value.  The name of the state variable only needs to be a valid string.
+Within a <SUBSYSTEM> we can define the initial conditions of any state we want to update and track with the system model using the <STATE> tag.  Here we are going to track the pointing vector from the spacecraft to the target at the start of the task.  We need to supply the type of state variable we are defining (here the pointing vector is of type `Matrix`) and name and initial value of the state as a Key-Value pair.  Here we use "ECI_Pointing_Vector(XYZ)" as the name, and [0, 0, 0] as the initial value.  The name of the state variable only needs to be a valid string.  The `name` attribute of the <STATE> tag is the variable name used in Camera.py script to access the value of the state variable.  The value of `name` needs to be a string that is a valid Python variable name.  How this state variable is used is discussed below.
 
 Create a HSF system model in the same folder as the HSF executable named _myFirstHSFSystem.xml_.  You are almost ready to run your first simulation!
 
@@ -187,16 +188,11 @@ For this project, we want the camera to record the pointing vector to the target
 
 ```python
 instance = HSFSystem.Subsystem.__new__(cls)
-instance.Asset = asset
-instance.Name = instance.Asset.Name + '.' + node.Attributes['subsystemName'].Value.ToString().ToLower()
-
-instance.POINTVEC_KEY = Utilities.StateVariableKey[Utilities.Matrix[System.Double]](instance.Asset.Name + '.' + 'eci_pointing_vector(xyz)')
-instance.addKey(instance.POINTVEC_KEY)
 
 return instance
 ```
 
-This code tells HSF that this python code represents an instance of an HSFSystem.Subsystem, instantiates that object, assigns the subsystem instance to the calling Asset, and then registers the state variable which represents the pointing vector we want to track.  In HSF, state variables are stored as <key, value> pairs.
+This code tells HSF that this python code represents an instance of an HSFSystem.Subsystem and returns an instance that object.  All other properties of the subsystem are handled by the HSF framework, including the state variable discussed above.  In HSF, state variables are stored as <key, value> pairs.
 
 3. In the `CanPerform` method, replace the call to `super` with the following lines of code:
 ```python

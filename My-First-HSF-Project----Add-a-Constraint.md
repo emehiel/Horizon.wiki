@@ -57,11 +57,11 @@ Go ahead and rename the code `CameraLook.py` just to keep things separate.  In t
 Be sure to update the `CanExtend()` and `DependencyCollector()` methods as well.  We will deal with dependencies in the next tutorial.
 
 * Import the Math library (we need the `Acos()` function)
-
-        `from System import Func, Delegate, Math`
+```python
+from System import Func, Delegate, Math`
+```
 
 * Calculate the look angle and add the value to a state profile in the `CanPerform()` method.
-
 ```python
 scPos_norm = -scPositionECI / Matrix[System.Double].Norm(-scPositionECI)
 pv_norm = pointingVectorECI / Matrix[System.Double].Norm(pointingVectorECI)

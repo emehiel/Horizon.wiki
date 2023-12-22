@@ -102,12 +102,15 @@ HSF system files contain the following minimum XML tags and attributes:
 	    type="scripted"
             src="Camera.py"
 	    className="Camera">
+            <PARAMETER
+                name="imageCaptureTime" 
+                type="double" 
+                value="3" />
             <STATE
                 type="Matrix"
                 key="ECI_Pointing_Vector(XYZ)"
                 value="[0.0; 0.0; 0.0]"
-                name="POINTVEC_KEY">
-            </STATE>
+                name="POINTVEC_KEY" />
         </SUBSYSTEM>
     </ASSET>
 </MODEL>
@@ -196,18 +199,18 @@ This code tells HSF that this python code represents an instance of an HSFSystem
 
 3. In the `CanPerform` method, replace the call to `super` with the following lines of code:
 ```python
-        ts = event.GetTaskStart(self.Asset)
+ts = event.GetTaskStart(self.Asset)
         
-        position = self.Asset.AssetDynamicState
-        scPositionECI = position.PositionECI(ts)
-        targetPositionECI = event.GetAssetTask(self.Asset).Target.DynamicState.PositionECI(ts)
-        pointingVectorECI = targetPositionECI - scPositionECI
+position = self.Asset.AssetDynamicState
+scPositionECI = position.PositionECI(ts)
+targetPositionECI = event.GetAssetTask(self.Asset).Target.DynamicState.PositionECI(ts)
+pointingVectorECI = targetPositionECI - scPositionECI
 
-        event.State.AddValue(self.POINTVEC_KEY, ts, pointingVectorECI)
-        event.SetTaskStart(self.Asset, ts)
-        event.SetTaskEnd(self.Asset, ts + 3.0)
+event.State.AddValue(self.POINTVEC_KEY, ts, pointingVectorECI)
+event.SetTaskStart(self.Asset, ts)
+event.SetTaskEnd(self.Asset, ts + self.imageCaptureTime)
 
-        return True
+return True
 ```
 
 Save the file as _Camera.py_ in the same folder as the HSF executable.

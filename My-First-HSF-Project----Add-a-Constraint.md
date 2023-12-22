@@ -46,11 +46,11 @@ First we need to add a `Look_Angle(rad)` state to the system model.  Rename the 
 </SUBSYSTEM>
 ```
 
-Notice we updated the name of the subsystem, `subsystemName = "Camera_look"`, along with the source file for the python script, and the className.  The most important update is the new `<IC>` tag.  Whenever an initial condition (IC) is added to the model file, a new state is being defined.  The new state is of `type Double` has a key `Look_Angle(rad)` since the look angle is calculated and stored in radians, and an initial value of 0.0.
+Notice we updated the name of the subsystem, `subsystemName = "CameraLook"`, along with the source file for the python script `src`, and the `className`.  An important update is the new `<STATE>` tag.  Whenever an state with initial conditions is added to the model file, a new state is being defined.  The new state is of `type Double` has a key `Look_Angle(rad)` and name `LookAngle` since the look angle is calculated and stored in radians, and an initial value of 0.0.
 
-### Update the camera_look.py script
+### Update the CameraLook.py script
 
-Go ahead and rename the code `camera_look.py` just to keep things separate.  In this case, we can calculate the look angle by taking the inverse cosine of the dot product between the spacecraft pointing vector and the negative of the spacecraft position vector (normalized of course).
+Go ahead and rename the code `CameraLook.py` just to keep things separate.  In this case, we can calculate the look angle by taking the inverse cosine of the dot product between the spacecraft pointing vector and the negative of the spacecraft position vector (normalized of course).
 
 * Change the name of the python class
 
@@ -58,40 +58,41 @@ Be sure to update the `CanExtend()` and `DependencyCollector()` methods as well.
 
 * Import the Math library (we need the `Acos()` function)
 
-        from System import Func, Delegate, Math
-
-* Register the new state variable `LOOKANGLE_KEY` in the constructor.
-
-        instance.LOOKANGLE_KEY = Utilities.StateVarKey[System.Double](instance.Asset.Name + '.' + 'look_angle(rad)')
-        instance.addKey(instance.LOOKANGLE_KEY)
+        `from System import Func, Delegate, Math`
 
 * Calculate the look angle and add the value to a state profile in the `CanPerform()` method.
 
-        scPos_norm = -scPositionECI / Matrix[System.Double].Norm(-scPositionECI)
-        pv_norm = pointingVectorECI / Matrix[System.Double].Norm(pointingVectorECI)
-        lookAngle = Math.Acos(Matrix[System.Double].Dot(scPos_norm, pv_norm))
-        event.State.SetProfile(self.LOOKANGLE_KEY, HSFProfile[System.Double](ts, lookAngle))
+```python
+scPos_norm = -scPositionECI / Matrix[System.Double].Norm(-scPositionECI)
+pv_norm = pointingVectorECI / Matrix[System.Double].Norm(pointingVectorECI)
+lookAngle = Math.Acos(Matrix[System.Double].Dot(scPos_norm, pv_norm))
+event.State.AddValue(self.LookAngle, ts, lookAngle)
+```
 
 ### Add a constraint to the system model
 
-Constraints are child tags of the Asset tag.  Constraints are on the same level as Subsystems since the can be applied to any Subsystem.  Add a <Constraint> as follows, under the `Camera_look` subsystem in the myFirstHSFSystem_look.xml model file.
+Constraints are child tags of the Asset tag.  Constraints are on the same level as Subsystems since they can be applied to any Subsystem.  Add a <CONSTRAINT> as follows, under the `CameraLook` subsystem in the myFirstHSFSystemLook.xml model file.
 
-    <CONSTRAINT
-        value="0.5"
-        subsystemName = "Camera_look"
-        type="FAIL_IF_HIGHER"
-        name="look_angle_constraint">
-        <STATEVAR type = "Double" key="Look_Angle(rad)"></STATEVAR>
-    </CONSTRAINT>
+```xml
+<CONSTRAINT
+    value="0.5"
+    subsystemName = "CameraLook"
+    type="FAIL_IF_HIGHER"
+    name="look_angle_constraint">
+    <STATEVAR
+        type = "Double"
+        key="Look_Angle(rad)"/>
+</CONSTRAINT>
+```
 
-The <Constraint> tag requires the following:
+The <CONSTRAINT> tag requires the following attributes and tags:
 
 * value - the value at which the constraint is surpassed.  In this example, 0.5 radians.
-* subsystemName - the name of the subsystem to apply the constraint.  In this example, `Camera_look`
+* subsystemName - the name of the subsystem to apply the constraint.  In this example, `CameraLook`
 * type - the type of constraint, this is an enumeration (more later), but in this example, we don't want the look angle to be greater than .5 radians, so we set the type to `FAIL_IF_HIGHER`
 * name - give the constraint a name.  In this example, we use `look_angle_constraint`
-* `<STATEVAR>` - this is a child tag of the `<CONSTRAINT>` tag indicating the `type` and `key` of the state variable being constrained.  In this example, we are constraining the state `Look_Angle(rad)` which is of type `Double`.
+* `<STATEVAR>` - this is a child tag of the `<CONSTRAINT>` tag indicating the `type` and `key` of the state variable being constrained.  In this example, we are constraining the state `Look_Angle(rad)` which is of type `Double`.  Notice, the <STATEVAR> tag points to the look angle state we defined in our new camera model.
 
 Now run Horizon from the Command Prompt by typing: Horizon -s myFirstHSFScenario.xml -t myFirstHSFTargetDeck.xml -m myFirstHSFSystem_look.xml This command will run Horizon with the scenario (-s), target deck (-t), and model (-m) files we created.  You should notice a message showing up in the Command Prompt that a constraint has failed.  This means the camera can physically look at a target, but the constraint (or requirement) of a maximum look angle of 0.5 radians is being enforced and those tasks that violate the constraint will not be added to a potential schedule.
 
-Now, open up the final schedule.  You will notice that the proposed schedule is different now that the constraint has been added.  If you open the look angle data file, you will see that the look angle never exceeds 0.5 radians.  So, we are now left with a physically valid schedule (based on the geometry of a spacecraft in orbit looking at Earth) and a verified requirement that the look angle shall not exceed 0.5 radians.  Pretty cool!
+Now, open up the final schedule.  You will notice that the proposed schedule is different now that the constraint has been added.  If you open the look angle data file, you will see that the look angle never exceeds 0.5 radians.  So, we are now left with a physically valid schedule (based on the geometry of a spacecraft in orbit looking at Earth) and a *verified requirement that the look angle shall not exceed 0.5 radians*.  Pretty cool!

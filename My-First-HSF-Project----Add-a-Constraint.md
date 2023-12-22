@@ -35,14 +35,16 @@ So, let's get to it, here are the steps:
 
 First we need to add a `Look_Angle(rad)` state to the system model.  Rename the system model file to myFirstHSFSystem_look.xml, and add the `<IC>` tag for the `Look_Angle(rad)` as shown in the modified code below.
 
-    <SUBSYSTEM
-       subsystemName = "Camera_look"
-       Type="scripted"
-       src="camera_look.py"
-       className="camera_look">
-       <IC type="Matrix" key="ECI_Pointing_Vector(XYZ)" value="[0.0; 0.0; 0.0]"></IC>
-       <IC type="Double" key="Look_Angle(rad)" value="0.0"></IC>
-     </SUBSYSTEM>
+```xml
+<SUBSYSTEM
+    subsystemName = "CameraLook"
+    type="scripted"
+    src="..\..\..\..\samples\myFirstHSFProject\CameraLook.py"
+    className="CameraLook">
+    <STATE type="Matrix" name="POINTVEC_KEY" key="ECI_Pointing_Vector(XYZ)" value="[0.0; 0.0; 0.0]"/>
+    <STATE type="Double" name="LookAngle" key="Look_Angle(rad)" value="0.0"/>
+</SUBSYSTEM>
+```
 
 Notice we updated the name of the subsystem, `subsystemName = "Camera_look"`, along with the source file for the python script, and the className.  The most important update is the new `<IC>` tag.  Whenever an initial condition (IC) is added to the model file, a new state is being defined.  The new state is of `type Double` has a key `Look_Angle(rad)` since the look angle is calculated and stored in radians, and an initial value of 0.0.
 

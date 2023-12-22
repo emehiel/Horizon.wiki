@@ -33,7 +33,7 @@ So, let's get to it, here are the steps:
 
 ### Add the look angle as a state in the xml model
 
-First we need to add a `Look_Angle(rad)` state to the system model.  Rename the system model file to myFirstHSFSystem_look.xml, and add the `<IC>` tag for the `Look_Angle(rad)` as shown in the modified code below.
+First we need to add a `Look_Angle(rad)` state to the system model.  Rename the system model file to myFirstHSFSystem_look.xml, and add the `<STATE>` tag for the `Look_Angle(rad)` as shown in the modified code below.
 
 ```xml
 <SUBSYSTEM

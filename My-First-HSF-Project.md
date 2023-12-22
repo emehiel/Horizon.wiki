@@ -169,17 +169,22 @@ from IronPython.Compiler import CallTarget0
 class GenericSubsystem(HSFSystem.Subsystem):
     def __new__(cls, node, asset):
         pass
+
+    def CanPerform(self, event, universe):
+        return super(GenericSubsystem, self).CanPerform(event, universe)
+
+    def CanExtend(self, event, universe, extendTo):
+        return super(GenericSubsystem, self).CanExtend(event, universe, extendTo)
+
+    def DependencyCollector(self, currentEvent):
+        return super(GenericSubsystem, self).DependencyCollector(currentEvent)
+
     def GetDependencyDictionary(self):
         dep = Dictionary[str, Delegate]()
         return dep
+
     def GetDependencyCollector(self):
         return Func[Event,  Utilities.HSFProfile[System.Double](self.DependencyCollector)
-    def CanPerform(self, event, universe):
-        return super(GenericSubsystem, self).CanPerform(event, universe)
-    def CanExtend(self, event, universe, extendTo):
-        return super(GenericSubsystem, self).CanExtend(event, universe, extendTo)
-    def DependencyCollector(self, currentEvent):
-        return super(GenericSubsystem, self).DependencyCollector(currentEvent)
 ```
 
 The first dozen or so lines obviously import various python and HSF libraries.  In future versions, the HSF team plans to create a single HSF Python module that will be required to run Subsystem models.  The important part of the template starts with the class definition for the GenericSubsystem.  The python subsystem is instantiated as a python instance of a C# subsystem base class.  Hence, the default class to `super`.
@@ -191,7 +196,6 @@ For this project, we want the camera to record the pointing vector to the target
 
 ```python
 instance = HSFSystem.Subsystem.__new__(cls)
-
 return instance
 ```
 

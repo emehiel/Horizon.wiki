@@ -224,4 +224,4 @@ Your schedule information is now available as a text file at C:\HorizonLog and w
 
 ## Next Steps
 
-In the next tutorials, we will add a constraint to the point vector angle, then we will add a data buffer subsystem and create a dependency between the camera and data buffer subsystems.
+In the next tutorials we will add a constraint to the pointing vector angle.  Then we will add a data buffer subsystem and create a dependency between the camera and data buffer subsystems.  Hold tight!

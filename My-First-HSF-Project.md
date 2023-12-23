@@ -169,8 +169,6 @@ from System.Collections.Generic import Dictionary
 from IronPython.Compiler import CallTarget0
 
 class GenericSubsystem(HSFSystem.Subsystem):
-    def __new__(cls, node, asset):
-        pass
 
     def CanPerform(self, event, universe):
         return super(GenericSubsystem, self).CanPerform(event, universe)

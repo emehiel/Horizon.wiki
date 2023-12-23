@@ -192,16 +192,8 @@ The first dozen or so lines obviously import various python and HSF libraries.  
 For this project, we want the camera to record the pointing vector to the target at the start of the task.  To do this, do the following:
 
 1. Change the name of the class to `Camera` this name needs to match the name given in the <SUBSYSTEM> tag.  To make this change complete, you also need to change the call to `GenericSubsystem` in the `CanExtend` and `DependencyCollector` methods.
-2. In the constructor, replace the line `pass` with the following lines of code:
-
-```python
-instance = HSFSystem.Subsystem.__new__(cls)
-return instance
-```
-
-This code tells HSF that this python code represents an instance of an HSFSystem.Subsystem and returns an instance that object.  All other properties of the subsystem are handled by the HSF framework, including the state variable discussed above.  In HSF, state variables are stored as <key, value> pairs.
-
-3. In the `CanPerform` method, replace the call to `super` with the following lines of code:
+2. No Python constructor is needed since all properties of the subsystem are handled by the HSF framework, including the state variables and subsystem parameters discussed above.  In HSF, state variables are stored as <key, value> pairs.
+3. Now, define the functionality of the Camera subsystem.  In the `CanPerform` method, replace the call to `super` with the following lines of code:
 ```python
 ts = event.GetTaskStart(self.Asset)
         

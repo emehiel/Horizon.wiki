@@ -1,6 +1,6 @@
 # A simple system with one Subsystem and now a _constraint_
 
-No that we have gone through the effort to create the necessary set up files for a simple system using HSF (the _scenario_, _target_, and _model_) files we are in a position to put a requirement on the system model in the form of a _constraint_.
+Now that we have gone through the effort to create the necessary set up files for a simple system using HSF (the _scenario_, _target_, and _model_) files we are in a position to put a requirement on the system model in the form of a _constraint_.
 
 ## The HSF modeling paradigm
 

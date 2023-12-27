@@ -16,7 +16,9 @@ In the HSF-MP, _Dependencies_ serve two purposes, they connect subsystems via an
 
 # ADD A PICTURE OF DEPENDENT SUBSYSTEMS WITH SOME DESCRIPTION
 
-use a 5-subsystem model in two assets
+* use a 5-subsystem model in two assets
+* be sure to talk about how dependencies are between subsystems, not assets.  Assets are a collection of subsystems with a dynamic state.
+* put together a glossary with links to reference definitions.
 
 ## Compact models
 

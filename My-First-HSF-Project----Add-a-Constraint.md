@@ -1,5 +1,7 @@
 # A simple system with one Subsystem and now a _constraint_
 
+No that we have gone through the effort to create the necessary set up files for a simple system using HSF (the _scenario_, _target_, and _model_) files we are in a position to put a requirement on the system model in the form of a _constraint_.
+
 ## The HSF modeling paradigm
 
 There are obviously as many ways to model and simulate a system as there are people that model and simulate systems.  Early on the Horizon team developed the HSF Modeling Paradigm.  We don't claim our modeling paradigm is the only or the best way to model dynamics systems, but we think it works pretty well.  The HSF Modeling Paradigm (HSF-MP) is based on dynamics systems theory.  The fundamental idea is that the model of the system developed by the user is capable of describing how the states of the system change over some period of time given some initial set of state or conditions.  The scheduler then supplies initial conditions to the model and asks, "Hey model, can you perform this task given this set of initial conditions?  If you can, let me know and tell me everything about your states as you complete the task."  Once the model figures this out, the information is passed back to the scheduler and stored in a new potential schedule.  Fundamental to the HSF-MP is the idea that the model is valid regardless of the initial condition.  The model has to exist outside of any one schedule and is a description of how things change.

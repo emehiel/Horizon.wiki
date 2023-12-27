@@ -14,7 +14,8 @@ _A relationship between two subsystems. The purpose of the dependency is to allo
 
 In the HSF-MP, _Dependencies_ serve two purposes, they connect subsystems via an interface to decrease subsystem model creep.  In this manner, Dependencies tell the HSF main algorithm the order to call the model subsystems so that data from any one subsystem is generated before it is may be needed by another.  In this way, _Dependencies_ also act like interfaces that can translate the state of one subsystem into information that is used by the dependent subsystem to determine its own state.
 
-#ADD A PICTURE OF DEPENDENT SUBSYSTEMS WITH SOME DESCRIPTION
+# ADD A PICTURE OF DEPENDENT SUBSYSTEMS WITH SOME DESCRIPTION
+
 use a 5-subsystem model in two assets
 
 ## Compact models

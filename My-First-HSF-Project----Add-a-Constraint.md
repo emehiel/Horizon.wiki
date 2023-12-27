@@ -1,4 +1,4 @@
-# A simple system with one Subsystem and now a constraint
+# A simple system with one Subsystem and now a _constraint_
 
 ## The HSF modeling paradigm
 

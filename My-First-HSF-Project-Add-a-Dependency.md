@@ -30,17 +30,17 @@ Another way we think of dependencies within the HSF-MP is as a translator.  The 
 
 ## Add a Dependency to the simulation
 
-As with all scripting in HSF, the dependency function needs to be identified in the HSF XML Model file and the location of the Python script needs to be given.  First, let's create a new simulation file and add an additional subsystem.  Copy 'myFirstHSFProjectConstrain.xml` and rename it `myFirstHSFProjectDependency.xml`.  Now, add a new `subsystem` called `dataBuffer` as such:
+As with all scripting in HSF, the dependency function needs to be identified in the HSF XML Model file and the location of the Python script needs to be given.  First, let's create a new simulation file and add an additional subsystem.  Copy `myFirstHSFSystemConstrain.xml` and rename it `myFirstHSFSystemDependency.xml`.  Now, add a new `subsystem` called `dataBuffer` as such:
 
 ### Add a Data Buffer subsystem
 ```xml
 <SUBSYSTEM
-    subsystemName = "dataBuffer"
-    type="scripted"
-    src="dataBuffer.py"
-    className="dataBuffer"
-    bufferSize="500">
-    <STATE type="Double" key="dataBufferFillRatio" value="0.0"/>
+  subsytemName = "dataBuffer"
+  type = "scripted"
+  src = ..\..\..\..\samples\myFirstHSFProjectDependency\DataBuffer.py"
+  className = "DataBuffer">
+  <PARAMETER name ="bufferSize" type="double" value="500"/>
+  <STATE type="double" key="dataBufferFillRatio" value="0.0"/>
 </SUBSYSTEM>
 ```
 

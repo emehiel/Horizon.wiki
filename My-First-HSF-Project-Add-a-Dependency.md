@@ -35,12 +35,12 @@ As with all scripting in HSF, the dependency function needs to be identified in 
 ### Add a Data Buffer subsystem
 ```xml
 <SUBSYSTEM
-  subsytemName = "dataBuffer"
+  subsystemName = "dataBuffer"
   type = "scripted"
   src = ..\..\..\..\samples\myFirstHSFProjectDependency\DataBuffer.py"
   className = "DataBuffer">
   <PARAMETER name ="bufferSize" type="double" value="500"/>
-  <STATE type="double" key="dataBufferFillRatio" value="0.0"/>
+  <STATE type="double" name="DataBufferRatio" key="dataBufferFillRatio" value="0.0"/>
 </SUBSYSTEM>
 ```
 ### Add a DataBuffer Python Class

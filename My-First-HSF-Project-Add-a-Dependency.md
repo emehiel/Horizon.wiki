@@ -43,6 +43,17 @@ As with all scripting in HSF, the dependency function needs to be identified in 
   <STATE type="double" key="dataBufferFillRatio" value="0.0"/>
 </SUBSYSTEM>
 ```
+### Add a DataBuffer Python Class
+Using the Python subsystem template, add a new data buffer subsystem model.  Call the class DataBuffer and name the file, DataBuffer.py.  Save the file in the new folder you created for this tutorial.  All of this is consistent with the xml code you added to the modified System file you created previously.
+
+The relevant parts of the DataBuffer.py file should look like:
+
+```python
+class DataBuffer(HSFSystem.Subsystem):
+
+    def CanPerform(self, event, universe):
+        return True
+```
 
 ### Add a Dependency to camera_look.py
 Add:

@@ -71,7 +71,7 @@ Add a new `<DEPENDENCY>` tag to the `myFirstHSFSystem.xml` file as follows:
 
 In this case, _CameraLook_ is *dependent* on _DataBuffer_
 
-### Add a Dependency to CameraLook.py
+### Add a Dependency Function to CameraLook.py
 
 Strictly speaking, dependency functions can live anywhere within your python environment and subsystem models.  But within the HSF-MP, you have two options.  Option one, if your dependency is only a precedence dependency, meaning order of subsystem evaluation is important for generating state data and there is _no functional_ relationship between the two dependent subsystems, *do nothing* besides define the dependency within the input file.  Option two, there is _a functional_ relationship between the two dependent subsystems, add a dependency function to *the dependent subsystem*.  In this case, the data buffer is *dependent* on the camera (since the camera takes a picture which then determined the amount of data stored on the data buffer).  So, we will add a _dependency function_ to the DataBuffer.py file as:
 

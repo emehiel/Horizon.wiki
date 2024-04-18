@@ -217,7 +217,7 @@ You are now ready to run HSF and gather output data.  To run HSF, do the followi
 
 1. Open a Command Prompt using the cmd command in Windows.
 2. Navigate to the folder where the Horizon.exe file is located along with the input files and python scripts.
-3. In the Command Prompt, type _Horizon -s myFirstHSFScenario.xml -t myFirstHSFTargetDeck.xml -m myFirstHSFSystem.xml -subpath samples\myFirstHSFProject\_  This command will run Horizon with the scenario (-s), target deck (-t), and model (-m) files we created.
+3. In the Command Prompt, type `Horizon -s myFirstHSFScenario.xml -t myFirstHSFTargetDeck.xml -m myFirstHSFSystem.xml -subpath samples\myFirstHSFProject\`  This command will run Horizon with the scenario (-s), target deck (-t), and model (-m) files we created.
 
 Your schedule information is now available as a text file at C:\HorizonLog and will be named with the format _output-date_.  Your state data is now written out to the file _asset1_eci_pointing_vector_xyz_.csv_ at C:\HorizonLog\Scratch.
 

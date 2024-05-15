@@ -1,15 +1,29 @@
 # A simple HSF project with one asset and one subsystem
+
+In this case, we are going to build a simple model of a spacecraft in low Earth orbit (LEO) with one subsystem.  The spacecraft will have an Earth observing mission and the subsystem will be a camera.  We will have a hand full of targets we want to observe as the spacecraft is in orbit.  We will also rely on the orbital propagator built into HSF for the time being.
+
 To create a HSF simulation there are several key elements that must be defined:
 
 1. The Simulation Parameters
 2. The Task Deck
 3. The System Model
-
-In this case, we are going to build a simple model of a spacecraft in LEO with one subsystem.  The spacecraft will have an earth observing mission and the subsystem will be a camera.  We will have a hand full of targets we want to observe as the spacecraft is in orbit.  We will also rely on the orbital propagator built into HSF for the time being.
-
 ## Setting up the Simulation Scenario
 
-All input files to HSF are written using XML.  Some tags are required, some are optional, and some are defined by the user for use in the simulation.  The first required XML file is one that describes the basics of the simulation scenario.  As such, this input file requires three XML tags with a few attributes.  They are:
+All input files to HSF are written using JSON.  JSON data comes in key-value pairs. Some key-value pair are required, some are optional, and some are defined by the user for use in the simulation.  The first required JSON document is one that describes the basics of the simulation scenario.  The scenario JSON requires three key-value pairs with a few attributes.  They are:
+
+```json
+{
+"simulationParameters": {
+    "startJD": 2454680.0,
+    "startSeconds": 0.0,
+    "endSeconds": 5504.0,
+    "stepSeconds": 30
+  },
+  "schedulerParameters": {
+    "maxSchedules": 10,
+    "cropTo": 5
+  }
+}
 
 ```xml
 <SCENARIO scenarioName="myFirstHSFScenario">

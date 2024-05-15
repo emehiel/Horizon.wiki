@@ -9,15 +9,17 @@ To create a HSF simulation there are several key elements that must be defined:
 3. The System Model
 ## Setting up the Simulation Scenario
 
-All input files to HSF are written using JSON.  JSON data comes in key-value pairs. Some key-value pair are required, some are optional, and some are defined by the user for use in the simulation.  The first required JSON document is one that describes the basics of the simulation scenario.  The scenario JSON requires three key-value pairs with a few attributes.  They are:
+All input files to HSF are written using JSON.  JSON data comes in key-value pairs. Some key-value pair are required, some are optional, and some are defined by the user for use in the simulation.  The first required JSON document is one that describes the basics of the simulation scenario.  The scenario JSON document requires two key-value pairs with a few attributes.  They are:
 
 ```json
 {
+"name": "Aeolus",
+"version": 1.0,
 "simulationParameters": {
-    "startJD": 2454680.0,
+    "startJD": 2459295.0,
     "startSeconds": 0.0,
     "endSeconds": 5504.0,
-    "stepSeconds": 30
+    "stepSeconds": 15
   },
   "schedulerParameters": {
     "maxSchedules": 10,
@@ -25,23 +27,7 @@ All input files to HSF are written using JSON.  JSON data comes in key-value pai
   }
 }
 
-```xml
-<SCENARIO scenarioName="myFirstHSFScenario">
-    <SIMULATION_PARAMETERS
-        SimStartJD="2459295.0"
-        SimStartSeconds="0.0"
-        SimEndSeconds="5504">
-    </SIMULATION_PARAMETERS>
-
-    <SCHEDULER_PARAMETERS
-	maxNumSchedules="10"
-	numSchedCropTo="5"
-	simStepSeconds="15">
-    </SCHEDULER_PARAMETERS>
-</SCENARIO>
-```
-
-The <SCENARIO> tag allows you to name the scenario you are simulating and contains the two tags, <SIMULATION_PARAMETERS> and <SCHEDULE_PARAMETERS>.  Both tags contain three attributes.
+With the simulation JSON document, you can define the `name` of the simulation scenario, and the `version`.  These values are defined by the user to help uniquely describe the simulation.  The `simulationParameters' and 'scheduleParamters' keys are used to define important attributes of the simulation.
 
 The <SIMULATION_PARAMETRS> contains attributes that define the time span of the simulation.  The time span is defined by the start of the simulation `simStartJD` the start of the simulation given as a Julian Date.  The start of the simulation `simStartSeconds` in seconds relative to the `simStartJD` (usually this is 0.0 seconds).  Finally, the end of the simulation `simEndSeconds` in seconds relative to the `simStartJD` attribute.
 

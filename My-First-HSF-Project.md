@@ -26,6 +26,7 @@ All input files to HSF are written using JSON.  JSON data comes in key-value pai
     "cropTo": 5
   }
 }
+```
 
 With the simulation JSON document, you can define the `name` of the simulation scenario, and the `version`.  These values are defined by the user to help uniquely describe the simulation.  The `simulationParameters' and 'scheduleParamters' keys are used to define important attributes of the simulation.
 

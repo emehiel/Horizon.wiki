@@ -48,20 +48,32 @@ Formally, a `Task` is defined as, _An action to be performed at a target, with l
 
 The HSF Target Deck has the following tags and attributes:
 
-```xml
-<TARGETDECK>
-    <TARGET
-	TargetName = "imagetarget1"
-	TargetType = "LocationTarget"
-	Value = "3"
-        TaskType = "IMAGING"
-	MaxTimes = "10">
-	<DynamicState
-	    DynamicStateType = "STATIC_LLA"
-	    ICs = "[39.2945; -71.1559; 0]">
-	</DynamicState>
-    </TARGET>
-</TARGETDECK>
+```json
+{
+  "tasks": [
+    {
+      "name": "COMM Task 0",
+      "type": "COMM",
+      "maxTimes": 10.0,
+      "target": {
+        "name": "groundstation1",
+        "type": "FacilityTarget",
+        "value": 1000.0,
+        "dynamicState": {
+          "type": "STATIC_LLA",
+          "integratorType": "None",
+          "stateData": [
+            -33.47,
+            -70.65,
+            0.0
+          ],
+          "eoms": {
+            "type": "none"
+          }
+        }
+      }
+    }
+}
 ```
 
 In this case, there is only one target in the target deck, but we could simply add more targets to the target deck if we wanted.  A `Target` requires the `TargetName`, `TargetType`, `Value` attributes, and the <DynamicState> tag.  The `TargetName` is for convivence, the `TargetType` is defined be the user and can be used by the subsystem models (more in next section), and `Value` is used by the Schedule Evaluator as part of the breadth first schedule building process.  The <Dynamic State> tag tells HSF about how the target can (or cannot) move around.  In this case, the `DynamicStateType` is set to `STATIC_LLA` meaning the target does not move (static) and is defined using components of Latitude, Longitude, and Altitude.  The initial conditions for the target are defined by the <ICs> tag.  Since the target is static, it will start and stay at the initial conditions for all time.  There are several other ways to define the <DynamicState> tag.

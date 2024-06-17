@@ -73,6 +73,7 @@ The HSF Target Deck has the following tags and attributes:
         }
       }
     }
+]
 }
 ```
 

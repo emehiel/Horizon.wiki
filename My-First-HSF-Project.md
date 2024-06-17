@@ -9,7 +9,7 @@ To create a HSF simulation there are several key elements that must be defined:
 3. The System Model
 ## Setting up the Simulation Scenario
 
-All input files to HSF are written using JSON.  JSON data comes in key-value pairs. Some key-value pair are required, some are optional, and some are defined by the user for use in the simulation.  The HSF project uses the JSON-Schema approach [https://json-schema.org/](https://json-schema.org/).  You can check your input against the official HSF JSON schema at [https://github.com/emehiel/HSF_json_schema/HSF_definitions](https://github.com/emehiel/HSF_json_schema/HSF_definitions).json The first required JSON document is one that describes the basics of the simulation scenario.  The scenario JSON document requires two key-value pairs with a few attributes.  They are:
+All input files to HSF are written using JSON.  JSON data comes in key-value pairs. Some key-value pair are required, some are optional, and some are defined by the user for use in the simulation.  The HSF project uses the JSON-Schema approach [https://json-schema.org/](https://json-schema.org/).  You can check your input against the official HSF JSON schema at [https://github.com/emehiel/HSF_json_schema/HSF_definitions.json](https://github.com/emehiel/HSF_json_schema/HSF_definitions.json) The first required JSON document is one that describes the basics of the simulation scenario.  The scenario JSON document requires two key-value pairs with a few attributes.  They are:
 
 ```json
 {

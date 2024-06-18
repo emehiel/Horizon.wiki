@@ -100,7 +100,7 @@ Create a Target Deck in the same folder as the Scenario file named _myFirstHSFTa
 
 Finally, we need to create a model file that is used to determine if a subsystem can perform a task.  In this tutorial, the system is a simple spacecraft is orbit taking pictures of the targets, but in general, the model you create can be far more complicated and is highly customizable by using python scripts.  We will start simple and add more capability in additional tutorials.
 
-HSF system files contain the following minimum XML tags and attributes:
+HSF system files contain the following minimum JSON:
 ```xml
 <MODEL>
     <ASSET assetName="Asset1">

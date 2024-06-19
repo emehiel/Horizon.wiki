@@ -40,13 +40,13 @@ The final key-value of the scenario JSON document is the `scheduleParameters` ke
 
 Build a JSON file with the above key-values named _myFirstHSFScenario.json_.  Save the file in a folder containing the HSF executable. Normally, you would save this input file in the Samples/myFirstHSFProject folder. If you are working in Visual Studio, the Horizon executable will be in either ..\Horizon\bin\Debug, or ..\Horizon\bin\Release.  Either folder will work.
 
-## Setting up the Task Deck and set of Tasks
+## Setting up the Tasks
 
-In HSF, a schedule is built by adding `Events` in time sequence.  An `Event` is created when an `Assest` can perform a `Task` at a given combination of simulation time and location or `Target`.  Therefore, we need to let HSF know all the possible `Tasks` the system _could_ perform.  This is an important caveat, just because a `Target` is added to the target deck does not ensure a `Task` associated with that `Target` can be scheduled as an `Event`.  We add all these tasks to an XML file known as the Target Deck.
+In HSF, a schedule is built by adding `Events` in time sequence.  An `Event` is created when an `Assest` can perform a `Task` at a given combination of simulation time and location or `Target`.  Therefore, we need to let HSF know all the possible `Tasks` the system _could_ perform.  This is an important caveat, just because a `Target` is added to the list of tasks does not ensure a `Task` associated with that `Target` can be scheduled as an `Event`.  We add all these tasks to a JSON file known as the Task List.
 
 Formally, a `Task` is defined as, _An action to be performed at a target, with limitations and suggestions for scheduling._  We'll get into this more in further tutorials, but here a task will be defined as a location (or Target) on the ground we want the satellite to take a picture of.  Each task will also have a value that will be used to drive the HSF scheduler.
 
-The HSF Target Deck has the following tags and attributes:
+A typical HSF Task List is made up of Task that have the following tags and attributes:
 
 ```json
 {
@@ -77,7 +77,7 @@ The HSF Target Deck has the following tags and attributes:
 }
 ```
 
-In this case, there is only one target in the target deck, but we could simply add more targets to the target deck if we wanted.  A `Target` requires the `TargetName`, `TargetType`, `Value` attributes, and the <DynamicState> tag.  The `TargetName` is for convivence, the `TargetType` is defined be the user and can be used by the subsystem models (more in next section), and `Value` is used by the Schedule Evaluator as part of the breadth first schedule building process.  The <Dynamic State> tag tells HSF about how the target can (or cannot) move around.  In this case, the `DynamicStateType` is set to `STATIC_LLA` meaning the target does not move (static) and is defined using components of Latitude, Longitude, and Altitude.  The initial conditions for the target are defined by the <ICs> tag.  Since the target is static, it will start and stay at the initial conditions for all time.  There are several other ways to define the <DynamicState> tag.
+In this case, there is only one task in the target list, but we could simply add more tasks to the list if we wanted.  A `Target` requires the `TargetName`, `TargetType`, `Value` attributes, and the <DynamicState> tag.  The `TargetName` is for convivence, the `TargetType` is defined be the user and can be used by the subsystem models (more in next section), and `Value` is used by the Schedule Evaluator as part of the breadth first schedule building process.  The <Dynamic State> tag tells HSF about how the target can (or cannot) move around.  In this case, the `DynamicStateType` is set to `STATIC_LLA` meaning the target does not move (static) and is defined using components of Latitude, Longitude, and Altitude.  The initial conditions for the target are defined by the <ICs> tag.  Since the target is static, it will start and stay at the initial conditions for all time.  There are several other ways to define the <DynamicState> tag.
 
 The <TARGET> tag attributes of `TaskType` and `MaxTimes` are consumed by the `Task` class.  The `TaskType` is similar to `TargetType` and can be used by the subsystem models to determine what the subsystem should do.  The `MaxTimes` attribute is there incase a task can only be performed a maximum number of times.  This is an older attribute of HSF and may become depreciated in future releases.
 

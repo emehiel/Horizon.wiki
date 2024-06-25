@@ -46,19 +46,19 @@ In HSF, a schedule is built by adding `Events` in time sequence.  An `Event` is 
 
 Formally, a `Task` is defined as, _An action to be performed at a target, with limitations and suggestions for scheduling._  We'll get into this more in further tutorials, but here a task will be defined as a location (or Target) on the ground we want the satellite to take a picture of.  Each task will also have a value that will be used to drive the HSF scheduler.
 
-A typical HSF Task List is made up of Task that have the following tags and attributes:
+A typical HSF Task List is made up of `Tasks` that have the following tags and attributes:
 
 ```json
 {
   "tasks": [
     {
-      "name": "COMM Task 0",
-      "type": "COMM",
-      "maxTimes": 10.0,
+      "name": "Task Name",
+      "type": "Task Type",
+      "maxTimes": 10,
       "target": {
-        "name": "groundstation1",
-        "type": "FacilityTarget",
-        "value": 1000.0,
+        "name": "Target 1",
+        "type": "Target Type",
+        "value": 42,
         "dynamicState": {
           "type": "STATIC_LLA",
           "integratorType": "None",
@@ -77,14 +77,16 @@ A typical HSF Task List is made up of Task that have the following tags and attr
 }
 ```
 
-In this case, there is only one task in the target list, but we could simply add more tasks to the list if we wanted.  A `Target` requires the `TargetName`, `TargetType`, `Value` attributes, and the <DynamicState> tag.  The `TargetName` is for convivence, the `TargetType` is defined be the user and can be used by the subsystem models (more in next section), and `Value` is used by the Schedule Evaluator as part of the breadth first schedule building process.  The <Dynamic State> tag tells HSF about how the target can (or cannot) move around.  In this case, the `DynamicStateType` is set to `STATIC_LLA` meaning the target does not move (static) and is defined using components of Latitude, Longitude, and Altitude.  The initial conditions for the target are defined by the <ICs> tag.  Since the target is static, it will start and stay at the initial conditions for all time.  There are several other ways to define the <DynamicState> tag.
+In this case, there is only one task in the tasklist, but we could simply add more tasks to the list if we wanted.  A `task` requires the `name`, `type`, and `dynamicState` attributes.  The Task attribute `maxTimes` is optional and is there incase a task can only be performed a maximum number of times.  This is an older attribute of HSF and may become depreciated in future releases.  The task `name` is for convivence, the task `type` is defined by the user and can be used by the subsystem models (more in next section), and task `value` is used by the _Schedule Evaluator_ as part of the breadth first schedule building process.
 
-The <TARGET> tag attributes of `TaskType` and `MaxTimes` are consumed by the `Task` class.  The `TaskType` is similar to `TargetType` and can be used by the subsystem models to determine what the subsystem should do.  The `MaxTimes` attribute is there incase a task can only be performed a maximum number of times.  This is an older attribute of HSF and may become depreciated in future releases.
+The Target attributes of `name` and `type` are consumed by the `Task` class.  The Target `name` and `type` are analogous to Task `name` and `type` and can be used by the subsystem models to determine what the subsystem should do for a `task`/`target` combination.
 
-Create a Target Deck in the same folder as the Scenario file named _myFirstHSFTargetDeck.xml_.  Put 10 targets in the target deck with the following attributes:
+The Target attribute `dynamicState` gives HSF information about how the target can (or cannot) move around.  In this case, the DynamicState `type` is set to `STATIC_LLA` meaning the target does not move (static) and is defined using components of Latitude, Longitude, and Altitude (LLA).  The initial conditions for the target are defined by the `stateData` attribute.  Since the target is static, it will start and stay at the initial conditions for all time.  There are several other ways to define the `dynamicState` attribute.  The `dyanmicState` also requires the Equations of Motion attribute `eoms`.  In this case, since the DyanmicState `type` is _static_ we don't need to define `eoms`.
 
-| Task Name | Task Type | Max Times | Target Name | Target Type | Value | stateData |
-| --- | --- | --- | --- | --- | --- | --- |
+Create a Task List in the same folder as the Scenario file named _myFirstHSFTaskList.json_.  Put 10 targets in the task list with the following attributes:
+
+| Task Name | Task Type | Max Times | Target Name | Target Type | Value | Dynamic State Type | stateData |
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | Task 1 | IMAGING | 10 | Target 1 | ImageTarget | 3 | STATIC_LLA | [1; 2; 0] |
 | Task 2 | IMAGING | 10 | Target 2 | ImageTarget | 2 | STATIC_LLA | [2; 4; 0] |
 | Task 3 | IMAGING | 10 | Target 3 | ImageTarget | 1 | STATIC_LLA | [3; 6; 0] |
@@ -95,6 +97,8 @@ Create a Target Deck in the same folder as the Scenario file named _myFirstHSFTa
 | Task 8 | IMAGING | 10 | Target 8 | ImageTarget | 5 | STATIC_LLA | [8; 16; 0] |
 | Task 9 | IMAGING | 10 | Target 9 | ImageTarget | 9 | STATIC_LLA | [9; 18; 0] |
 | Task 10 | IMAGING | 10 | Target 10 | ImageTarget | 14 | STATIC_LLA | [10; 20; 0] |
+
+For all Targets, the `eoms` attribute `type` should be set to `none`.
 
 ## Setting up the System Model
 

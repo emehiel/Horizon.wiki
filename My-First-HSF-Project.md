@@ -83,18 +83,18 @@ The <TARGET> tag attributes of `TaskType` and `MaxTimes` are consumed by the `Ta
 
 Create a Target Deck in the same folder as the Scenario file named _myFirstHSFTargetDeck.xml_.  Put 10 targets in the target deck with the following attributes:
 
-| TargetName | TargetType | Value | TaskType | MaxTimes | DynamicStateType | ICs |
+| Task Name | Task Type | Max Times | Target Name | Target Type | Value | stateData |
 | --- | --- | --- | --- | --- | --- | --- |
-| Image1 | LocationTarget | 3 | IMAGING | 10 | STATIC_LLA | [1; 2; 0] |
-| Image2 | LocationTarget | 2 | IMAGING | 10 | STATIC_LLA | [2; 4; 0] |
-| Image3 | LocationTarget | 1 | IMAGING | 10 | STATIC_LLA | [3; 6; 0] |
-| Image4 | LocationTarget | 13 | IMAGING | 10 | STATIC_LLA | [4; 8; 0] |
-| Image5 | LocationTarget | 10 | IMAGING | 10 | STATIC_LLA | [5; 10; 0] |
-| Image6 | LocationTarget | 7 | IMAGING | 10 | STATIC_LLA | [6; 12; 0] |
-| Image7 | LocationTarget | 8 | IMAGING | 10 | STATIC_LLA | [7; 14; 0] |
-| Image8 | LocationTarget | 5 | IMAGING | 10 | STATIC_LLA | [8; 16; 0] |
-| Image9 | LocationTarget | 9 | IMAGING | 10 | STATIC_LLA | [9; 18; 0] |
-| Image10 | LocationTarget | 14 | IMAGING | 10 | STATIC_LLA | [10; 20; 0] |
+| Task 1 | IMAGING | 10 | Target 1 | ImageTarget | 3 | STATIC_LLA | [1; 2; 0] |
+| Task 2 | IMAGING | 10 | Target 2 | ImageTarget | 2 | STATIC_LLA | [2; 4; 0] |
+| Task 3 | IMAGING | 10 | Target 3 | ImageTarget | 1 | STATIC_LLA | [3; 6; 0] |
+| Task 4 | IMAGING | 10 | Target 4 | ImageTarget | 13 | STATIC_LLA | [4; 8; 0] |
+| Task 5 | IMAGING | 10 | Target 5 | ImageTarget | 10 | STATIC_LLA | [5; 10; 0] |
+| Task 6 | IMAGING | 10 | Target 6 | ImageTarget | 7 | STATIC_LLA | [6; 12; 0] |
+| Task 7 | IMAGING | 10 | Target 7 | ImageTarget | 8 | STATIC_LLA | [7; 14; 0] |
+| Task 8 | IMAGING | 10 | Target 8 | ImageTarget | 5 | STATIC_LLA | [8; 16; 0] |
+| Task 9 | IMAGING | 10 | Target 9 | ImageTarget | 9 | STATIC_LLA | [9; 18; 0] |
+| Task 10 | IMAGING | 10 | Target 10 | ImageTarget | 14 | STATIC_LLA | [10; 20; 0] |
 
 ## Setting up the System Model
 

@@ -55,6 +55,13 @@ Space Telescope Network Design...
 by Alex Johnson, Cal Poly 2019
 
 Then we started down the CD/CI road...
-[Testing and Verification for the Open Source Release of the Horizon Simulation Framework Testing and Verification for the Open Source Release of the Horizon Simulation Framework](https://digitalcommons.calpoly.edu/thesis/2639)
+[Testing and Verification for the Open Source Release of the Horizon Simulation Framework Testing and Verification for the Open Source Release of the Horizon Simulation Framework](https://digitalcommons.calpoly.edu/theses/2639/)
 by William J. Balfour, 2022
+
+Applied the factory model across the framework...[Refactoring Dependency Loading And Standardizing Factory Patterns In The Horizon Simulation Framework](http://digitalcommons.calpoly.edu/theses/2786)
+by Jack Kelly
+
+And modeled a constellation of servicing spacecraft...[Distributed Control of Servicing Satellite Fleet Using Horizon Simulation Framework](https://digitalcommons.calpoly.edu/theses/2701/)
+by Scott Plantenga
+
 

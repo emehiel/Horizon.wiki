@@ -55,6 +55,6 @@ Space Telescope Network Design...
 by Alex Johnson, Cal Poly 2019
 
 Then we started down the CD/CI road...
-[Testing and Verification for the Open Source Release of the Horizon Simulation Framework Testing and Verification for the Open Source Release of the Horizon Simulation Framework](https://digitalcommons.calpoly.edu/thesis/4209)
+[Testing and Verification for the Open Source Release of the Horizon Simulation Framework Testing and Verification for the Open Source Release of the Horizon Simulation Framework](https://digitalcommons.calpoly.edu/thesis/2639)
 by William J. Balfour, 2022
 

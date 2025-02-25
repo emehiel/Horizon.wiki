@@ -105,36 +105,51 @@ For all Targets, the `eoms` attribute `type` should be set to `none`.
 Finally, we need to create a model file that is used to determine if a subsystem can perform a task.  In this tutorial, the system is a simple spacecraft is orbit taking pictures of the targets, but in general, the model you create can be far more complicated and is highly customizable by using python scripts.  We will start simple and add more capability in additional tutorials.
 
 HSF system files contain the following minimum JSON:
-```xml
-<MODEL>
-    <ASSET assetName="Asset1">
-        <DynamicState
-	    DynamicStateType="PREDETERMINED_ECI"
-	    ICs="[7378.137; 0.0; 0.0; 0.0; 6.02088; 4.215866]">
-            <EOMS EOMSType="orbital_EOMS"></EOMS>
-        </DynamicState>
-        <SUBSYSTEM
-	    subsystemName = "Camera"
-	    type="scripted"
-            src="Camera.py"
-	    className="Camera">
-            <PARAMETER
-                name="imageCaptureTime" 
-                type="double" 
-                value="3" />
-            <STATE
-                type="Matrix"
-                key="ECI_Pointing_Vector(XYZ)"
-                value="[0.0; 0.0; 0.0]"
-                name="POINTVEC_KEY" />
-        </SUBSYSTEM>
-    </ASSET>
-</MODEL>
+```json
+{
+  "model": {
+    "assets": [
+      {
+        "name": "Asset1",
+        "dynamicState": {
+          "type": "DYNAMIC_ECI",
+          "stateData": [ 7378.137, 0, 0, 0, 6.02088, 4.215866 ],
+          "Eoms": {
+            "type": "orbitalEOMS"
+          }
+        },
+        "subsystems": [
+          {
+            "type": "scripted",
+            "name": "Camera",
+            "src": "samples\\myFirstHSFProject\\Camera.py",
+            "className": "Camera",
+            "states": [
+              {
+                "type": "Matrix",
+                "name": "pointingVector",
+                "key": "ECI_Pointing_Vector(XYZ)",
+                "value": [ 0, 0, 0 ]
+              }
+            ],
+            "parameters": [
+              {
+                "name": "imageCaptureTime",
+                "type": "double",
+                "value": 3
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
-The first tag, <MODEL> lets HSF know we are defining a model.  The second tag, <ASSET> lets HSF know we are building a new `Asset`.  In it's basic form, and `Asset` is a collection of <SUBSYTEM> tags with a <DyanmicState> tag.  Another way to say it, is that an `Asset` is the spacecraft with a location defined over time.
+The first `model` element lets HSF know we are defining a model.  The second element, `asset` lets HSF know we are building a new Asset.  In its basic form, an `Asset` is a collection of `subsystems' with a `dynamicState`.  Another way to say it, is that an `Asset` is a thing that does stuff and moves around in time.  In our example, the Asset is a spacecraft in orbit that can point at a location on Earth.
 
-The <DynamicState> tag is used again in the `Asset` tag to let HSF know how the `Asset` moves around.  In this case, the asset is of `DynamicStateType="PREDETERMINED_ECI"`.  This means the position and velocity of the asset are in units of (km) and (km/s) relative to the Earth Centered Inertial (ECI) reference frame.  This is a common set of units and reference frame used for spacecraft in orbit.  We also need to supply the initial conditions of the spacecraft in the appropriate units.  It is important to notice here that order is not important, but you will need to be consistent throughout the simulation and in all your python code.  In this case, the ICs are given as the x-, y-, and z-components of position and velocity, respectfully.  
+The `dynamicState` element is used again in the `Asset` element to let HSF know how the `Asset` moves around.  In this case, the asset is of type `DynamicStateType="PREDETERMINED_ECI"`.  This means the position and velocity of the asset are in units of (km) and (km/s) relative to the Earth Centered Inertial (ECI) reference frame.  This is a common set of units and reference frame used for spacecraft in orbit.  We also need to supply the initial conditions of the spacecraft in the appropriate units.  In this case, the initial conditions of the dynamic state are given as the x-, y-, and z-components of position and velocity, respectfully.  
 
 When an asset (or any other object that has a DynamicStateType that is not static) you need to supply an Equations of Motion or EOM tag.  The <EOM> tag then needs to tell HSF where the Equations of Motion are defined.  In this case, we are going to use the Orbital_EOMS defined within the HSF framework (a simple restricted 2-body gravity model). In future tutorials, we will modify this to include the J2 perturbations in python code.  Regardless, the EOMs are integrated in time for HSF to know the position and velocity (the dynamic state) of the `Asset` using a adaptive 4th order Runge-Kutta solver.
 
